@@ -11436,5 +11436,30 @@ setInterval(function(){
   setTimeout(function(){var chips=t.querySelectorAll(".mq-chip");for(var i=0;i<chips.length;i++){if(Number(chips[i].dataset.i)===pos){var p=pool[next];chips[i].innerHTML='<i>'+p[0]+'</i><b>'+p[1]+'</b><em>✦</em>'}}t.classList.remove("swap")},280);
 },7000);
 })();
-</script><script>try{localStorage.removeItem("arbuzMelon")}catch(e){}</script></body>
+</script><script>try{localStorage.removeItem("arbuzMelon")}catch(e){}</script><style id="favFeature">
+.card{position:relative}
+.fav-btn{position:absolute;top:8px;right:8px;z-index:6;width:34px;height:34px;border-radius:50%;border:1px solid rgba(220,255,140,.35);background:rgba(7,22,13,.85);color:#ff8fa3;font-size:17px;cursor:pointer;line-height:1;transition:.2s}
+.fav-btn:hover{transform:scale(1.12)}
+.fav-btn.on{border-color:#ff7aa2;background:rgba(255,122,162,.25);box-shadow:0 0 18px rgba(255,122,162,.45)}
+.card.is-picked{box-shadow:0 0 0 3px #dcff90,0 0 38px rgba(220,255,140,.55)!important;transform:scale(1.03)!important}
+.fav-chip.on{background:#ff7aa2!important;color:#07140c!important;border-color:transparent!important}
+#favToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:75;padding:11px 18px;border-radius:999px;border:1px solid #dcff90;background:rgba(11,29,18,.96);color:#effff4;font-weight:800;font-size:13px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 14px 36px #000a}
+#favToast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){#favToast{bottom:150px}}
+</style>
+<script>
+(function(){
+var d=document,grid=d.getElementById("catalogGrid"),tb=d.querySelector(".toolbar");if(!grid||!tb)return;
+var favs={};try{favs=JSON.parse(localStorage.getItem("arbuzFavs")||"{}")}catch(e){}
+var favOn=false,tt;
+function toast(t){var e=d.getElementById("favToast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on")},2200)}
+function key(c){var n=c.querySelector(".card__name");return n?n.textContent:""}
+function apply(){var cards=grid.querySelectorAll(".card");for(var i=0;i<cards.length;i++)cards[i].style.display=(favOn&&!favs[key(cards[i])])?"none":""}
+function mark(c){if(c.querySelector(".fav-btn"))return;var k=key(c);if(!k)return;var b=d.createElement("button");b.className="fav-btn"+(favs[k]?" on":"");b.type="button";b.textContent=favs[k]?"❤️":"🤍";b.title="В избранное";b.onclick=function(){favs[k]=!favs[k];try{localStorage.setItem("arbuzFavs",JSON.stringify(favs))}catch(e){}b.classList.toggle("on",!!favs[k]);b.textContent=favs[k]?"❤️":"🤍";toast(favs[k]?"❤️ Добавлено: "+k:"💔 Убрано: "+k);apply()};c.appendChild(b)}
+var ob=new MutationObserver(function(){var cards=grid.querySelectorAll(".card");for(var i=0;i<cards.length;i++)mark(cards[i]);apply()});ob.observe(grid,{childList:true,subtree:true});
+var fc=d.createElement("button");fc.className="chip fav-chip";fc.type="button";fc.textContent="❤️ Избранное";fc.onclick=function(){favOn=!favOn;fc.classList.toggle("on",favOn);apply();toast(favOn?"❤️ Только избранные":"🍉 Все арбузы")};tb.appendChild(fc);
+var rb=d.createElement("button");rb.className="chip";rb.type="button";rb.textContent="🎲 Случайный";rb.onclick=function(){var cards=[].filter.call(grid.querySelectorAll(".card"),function(c){return c.style.display!=="none"});if(!cards.length)return;var c=cards[Math.floor(Math.random()*cards.length)];c.classList.add("is-picked");setTimeout(function(){c.classList.remove("is-picked")},2200);c.scrollIntoView({behavior:"smooth",block:"center"});toast("🎲 "+key(c))};tb.appendChild(rb);
+var t=d.createElement("div");t.id="favToast";d.body.appendChild(t);
+})();
+</script></body>
 </html>
