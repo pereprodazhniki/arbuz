@@ -5584,20 +5584,12 @@ var MUSIC = {
 
 /* 5 оригинальных треков «в стиле» — без чужих прав */
 var TRACKS = [
-  {
-    name: "Базовый минимум",
-    artist: "Sabi, MIA BOYKA",
-    src: "https://wave3.audset.ru/4476567ac4ac5650/sabi%2C%20MIA%20BOYKA%2C%20SABI%20%E2%80%94%20%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D1%83%D0%BC.mp3",
-    youtubeId: "bOupGVM9Uvc"
-  },
-  {
-    name: "Кто пчёлок уважает",
-    artist: "Сыновья России",
-    src: "https://wave4.audset.ru/44dcf5cdc9e785f5/%D0%A1%D1%8B%D0%BD%D0%BE%D0%B2%D1%8C%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%20%E2%80%94%20%D0%9A%D1%82%D0%BE%20%D0%BF%D1%87%D0%B5%D0%BB%D0%BE%D0%BA%20%D1%83%D0%B2%D0%B0%D0%B6%D0%B0%D0%B5%D1%82.mp3",
-    youtubeId: "vhQc26FTsYE"
-  }
+  { name: "Дома", artist: "MiSide", src: "https://archive.org/download/miside-ambience-25/MiSide%20%EF%BD%9C%20Ambience%20%26%20Music%2FMP3%2FMiSide%20%EF%BD%9C%20At%20Home%20%EF%BD%9C%20Ambience%20%26%20Music%20%5BwVNEoXSrcrc%5D.mp3" },
+  { name: "Спальня", artist: "MiSide", src: "https://archive.org/download/miside-ambience-25/MiSide%20%EF%BD%9C%20Ambience%20%26%20Music%2FMP3%2FMiSide%20%EF%BD%9C%20Bedroom%20%EF%BD%9C%20Ambience%20%26%20Ambient%20%5BM6h_pHVd0zc%5D.mp3" },
+  { name: "Кухня", artist: "MiSide", src: "https://archive.org/download/miside-ambience-25/MiSide%20%EF%BD%9C%20Ambience%20%26%20Music%2FMP3%2FMiSide%20%EF%BD%9C%20Kitchen%20Theme%20%EF%BD%9C%20Ambience%20%26%20Music%20%5BNDUi4PoXbBU%5D.mp3" },
+  { name: "Коридор", artist: "MiSide", src: "https://archive.org/download/miside-ambience-25/MiSide%20%EF%BD%9C%20Ambience%20%26%20Music%2FMP3%2FMiSide%20%EF%BD%9C%20Corridor%20%EF%BD%9C%20Ambience%20%26%20Ambient%20%5BSVXZh9QxWas%5D.mp3" },
+  { name: "Главное меню", artist: "MiSide", src: "https://archive.org/download/miside-ambience-25/MiSide%20%EF%BD%9C%20Ambience%20%26%20Music%2FMP3%2FMiSide%20%EF%BD%9C%20Menu%20Theme%20%EF%BD%9C%20Ambience%20%26%20Music%20%5BwWZDJ6fFftQ%5D.mp3" }
 ];
-
 (function musicPrefs() {
   var v = read("prz_music_vol", 45);
   if (typeof v === "number" && v >= 0 && v <= 100) MUSIC.vol = Math.round(v);
