@@ -11410,57 +11410,94 @@ d.querySelectorAll(".card,.meme").forEach(function(el){
 }
 body.tab-hidden *{animation-play-state:paused!important}
 </style>
-<script>document.addEventListener("visibilitychange",function(){document.body.classList.toggle("tab-hidden",document.hidden)});</script><style id="melonStudio">
-#melonFab2{position:fixed;right:16px;bottom:140px;z-index:72;padding:10px 15px;border:1px solid rgba(220,255,140,.6);border-radius:999px;background:rgba(11,29,18,.9);color:#dcff90;font:800 13px inherit;cursor:pointer;backdrop-filter:blur(10px)}
-#melonLab2{position:fixed;inset:0;z-index:81;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,10,6,.88);backdrop-filter:blur(6px)}
-#melonLab2.on{display:flex}
-#melonCard2{width:min(460px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#14391f,#08170e);border:2px solid #dcff90;border-radius:28px;padding:20px;color:#effff4;box-shadow:0 24px 80px #000c}
-#melonCard2 h3{margin:0;color:#dcff90;font-family:'Unbounded',sans-serif}
-#melonCard2 p{margin:6px 0 12px;color:#c9efd6;font-size:12px}
-#melonPreview2{position:relative;width:150px;height:150px;margin:8px auto 16px;display:grid;place-items:center;font-size:112px;filter:drop-shadow(0 14px 22px rgba(77,255,125,.35))}
-#melonPreview2 .acc{position:absolute;line-height:1}
-#melonPreview2 .hat{top:-14px;left:50%;transform:translateX(-50%);font-size:34px}
-#melonPreview2 .glasses{top:48px;left:50%;transform:translateX(-50%);font-size:38px}
-#melonPreview2 .sticker{bottom:2px;right:-4px;font-size:28px}
-.ml-label{font-size:12px;color:#c9efd6;font-weight:800;margin:12px 0 2px}
-.ml-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px}
-.ml-opt{padding:10px 4px;border-radius:14px;border:1px solid rgba(220,255,140,.25);background:rgba(7,22,13,.8);color:#effff4;font-size:21px;cursor:pointer;min-height:46px}
-.ml-opt.on{border-color:#dcff90;background:rgba(77,255,125,.22);box-shadow:0 0 18px rgba(77,255,125,.3)}
-.ml-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.ml-actions button{flex:1;min-width:120px;padding:12px;border-radius:999px;border:0;background:linear-gradient(90deg,#4dff7d,#dcff90);color:#07140c;font-weight:900;cursor:pointer}
-.ml-actions button.alt{background:transparent;border:1px solid #dcff90;color:#dcff90}
-@media(max-width:700px){#melonFab2{bottom:140px;right:10px}}
+<script>document.addEventListener("visibilitychange",function(){document.body.classList.toggle("tab-hidden",document.hidden)});</script><style id="melonStudio2">
+#melonFab2{position:fixed;right:16px;bottom:140px;z-index:72;padding:11px 16px;border:0;border-radius:999px;background:linear-gradient(90deg,#4dff7d,#dcff90);color:#07140c;font:800 13px inherit;cursor:pointer;box-shadow:0 12px 32px rgba(77,255,125,.5);transition:transform .2s}
+#melonFab2:hover{transform:scale(1.06)}
+#melonLab2{position:fixed;inset:0;z-index:81;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,10,6,.84);backdrop-filter:blur(9px)}
+#melonLab2.on{display:flex;animation:msFade .25s}
+@keyframes msFade{from{opacity:0}to{opacity:1}}
+#melonCard2{position:relative;width:min(520px,100%);max-height:94vh;overflow:auto;background:linear-gradient(160deg,rgba(22,73,42,.97),rgba(7,22,13,.98));border:2px solid #dcff90;border-radius:30px;padding:22px;color:#effff4;box-shadow:0 30px 90px #000d,0 0 50px rgba(77,255,125,.2)}
+#msHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#msHead h3{margin:0;color:#dcff90;font-family:'Unbounded',sans-serif;font-size:19px}
+#msX{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid rgba(220,255,140,.5);background:rgba(7,22,13,.8);color:#dcff90;font-size:20px;cursor:pointer}
+#msHint{margin:6px 0 0;color:#c9efd6;font-size:12px}
+#msPreview{position:relative;width:min(210px,58vw);aspect-ratio:1;margin:14px auto 6px;display:grid;place-items:center;container-type:inline-size}
+#msMelon{font-size:94cqw;line-height:1;filter:drop-shadow(0 16px 26px rgba(77,255,125,.4));transition:transform .25s}
+#msPreview.pop #msMelon{transform:scale(1.09) rotate(7deg)}
+#msPreview .acc{position:absolute;line-height:1;pointer-events:none;transition:.25s}
+#msPreview .hat{top:-5cqw;left:50%;transform:translateX(-50%);font-size:23cqw}
+#msPreview .glasses{top:33cqw;left:50%;transform:translateX(-50%);font-size:27cqw}
+#msPreview .sticker{bottom:0;right:-2cqw;font-size:19cqw}
+.ms-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.ms-tabs::-webkit-scrollbar{display:none}
+.ms-tab{flex:none;padding:9px 13px;border-radius:999px;border:1px solid rgba(220,255,140,.3);background:rgba(7,22,13,.7);color:#c9efd6;font:800 12px inherit;cursor:pointer;white-space:nowrap}
+.ms-tab.on{background:#dcff90;color:#07140c;border-color:transparent}
+.ms-pane{display:none}.ms-pane.on{display:block;animation:msFade .2s}
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;margin:6px 0 4px}
+.ms-opt{min-height:50px;border-radius:15px;border:1px solid rgba(220,255,140,.25);background:rgba(7,22,13,.75);color:#effff4;font-size:22px;cursor:pointer;transition:.2s}
+.ms-opt:hover{border-color:#dcff90;transform:translateY(-2px)}
+.ms-opt.on{border-color:#dcff90;background:rgba(77,255,125,.25);box-shadow:0 0 18px rgba(77,255,125,.35)}
+.ms-status{text-align:center;min-height:17px;color:#dcff90;font-size:12px;font-weight:800}
+.ms-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ms-actions button{flex:1;min-width:110px;padding:12px;border-radius:999px;border:0;background:linear-gradient(90deg,#4dff7d,#dcff90);color:#07140c;font-weight:900;cursor:pointer}
+.ms-actions button.alt{background:transparent;border:1px solid #dcff90;color:#dcff90}
+.melon--clickable{container-type:inline-size}
+.melon-face{font-size:12cqw}
+.melon-face .eye,.melon-face .mouth{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;position:absolute;line-height:1;font-size:1em!important;animation:none!important;transform:none!important}
+.melon-face .eye::after{display:none!important}
+.melon-face .eye.left{left:31%;top:36%}
+.melon-face .eye.right{left:55%;top:36%}
+.melon-face .mouth{left:50%;top:54%;transform:translateX(-50%)!important}
+.melon-face .acc{position:absolute;line-height:1}
+.melon-face .hat{top:-28%;left:50%;transform:translateX(-50%);font-size:1.7em}
+.melon-face .glasses{top:26%;left:50%;transform:translateX(-50%);font-size:1.8em}
+.melon-face .sticker{bottom:-10%;right:-10%;font-size:1.5em}
+@media(max-width:700px){#melonCard2{padding:16px;border-radius:24px}#melonFab2{right:10px;bottom:140px}}
 </style>
 <script>
 (function(){
-var d=document,def={eye:'●',mouth:'⌣',hat:'',glasses:'',sticker:''},cfg=Object.assign({},def);
+var d=document,def={eye:"●",mouth:"⌣",hat:"",glasses:"",sticker:""},cfg=Object.assign({},def);
 try{var q=new URLSearchParams(location.search).get("melon");if(q)cfg=Object.assign(cfg,JSON.parse(decodeURIComponent(atob(q))))}catch(e){}
 try{var s=JSON.parse(localStorage.getItem("arbuzMelon")||"null");if(s&&typeof s==="object")cfg=Object.assign(cfg,s)}catch(e){}
 var sets={eye:["●","◉","✦","•"],mouth:["⌣","▿","◡","—","😋"],hat:["","👑","🎩","🧢","🎀"],glasses:["","😎","👓","🕶️"],sticker:["","🔥","✨","💎","🍉"]};
 var labels={eye:"Глаза",mouth:"Рот",hat:"Шляпа",glasses:"Очки",sticker:"Наклейка"};
-var fab=d.createElement("button");fab.id="melonFab2";fab.textContent="🎨 Нарядить";d.body.appendChild(fab);
-var lab=d.createElement("div");lab.id="melonLab2";lab.innerHTML='<div id="melonCard2"><h3>🍉 Мастерская арбуза</h3><p>Собери своего арбуза — он появится на сайте. Можно поделиться ссылкой.</p><div id="melonPreview2"></div><div id="melonOpts"></div><div class="ml-actions"><button id="mlSave">СОХРАНИТЬ</button><button class="alt" id="mlRand">СЛУЧАЙНО</button><button class="alt" id="mlShare">ССЫЛКА</button><button class="alt" id="mlClose">ЗАКРЫТЬ</button></div></div>';d.body.appendChild(lab);
-var opts=d.getElementById("melonOpts");
-function rows(){var html="";for(var k in sets){html+='<div class="ml-label">'+labels[k]+'</div><div class="ml-grid">';sets[k].forEach(function(v){html+='<button class="ml-opt'+(cfg[k]===v?" on":"")+'" data-k="'+k+'" data-v="'+v+'">'+(v||"—")+'</button>'});html+="</div>"}opts.innerHTML=html}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function apply(){
-  var face=d.querySelector("#bigMelon .melon-face");
-  if(face){var inner='<span class="leaf">🍃</span><i class="eye left">'+esc(cfg.eye)+'</i><i class="eye right">'+esc(cfg.eye)+'</i><b class="mouth">'+esc(cfg.mouth)+'</b>';
-    if(cfg.hat)inner+='<span style="position:absolute;top:-34%;left:50%;transform:translateX(-50%);font-size:30px">'+esc(cfg.hat)+'</span>';
-    if(cfg.glasses)inner+='<span style="position:absolute;top:27%;left:50%;transform:translateX(-50%);font-size:32px">'+esc(cfg.glasses)+'</span>';
-    if(cfg.sticker)inner+='<span style="position:absolute;bottom:-8%;right:-8%;font-size:26px">'+esc(cfg.sticker)+'</span>';
-    face.innerHTML=inner}
-  var p=d.getElementById("melonPreview2");if(p){var t='🍉';if(cfg.hat)t+='<span class="acc hat">'+esc(cfg.hat)+'</span>';if(cfg.glasses)t+='<span class="acc glasses">'+esc(cfg.glasses)+'</span>';if(cfg.sticker)t+='<span class="acc sticker">'+esc(cfg.sticker)+'</span>';p.innerHTML=t}
-  rows();
+var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var statusTimer;
+function status(t){var e=d.getElementById("msStatus");if(!e)return;e.textContent=t;clearTimeout(statusTimer);statusTimer=setTimeout(function(){e.textContent="Автосохранение включено ✓"},2400)}
+function save(){try{localStorage.setItem("arbuzMelon",JSON.stringify(cfg))}catch(e){}}
+function heroHTML(){var h='<span class="leaf">🍃</span><i class="eye left">'+esc(cfg.eye)+'</i><i class="eye right">'+esc(cfg.eye)+'</i><b class="mouth">'+esc(cfg.mouth)+'</b>';if(cfg.hat)h+='<span class="acc hat">'+esc(cfg.hat)+'</span>';if(cfg.glasses)h+='<span class="acc glasses">'+esc(cfg.glasses)+'</span>';if(cfg.sticker)h+='<span class="acc sticker">'+esc(cfg.sticker)+'</span>';return h}
+function previewHTML(){var h='🍉';if(cfg.hat)h+='<span class="acc hat">'+esc(cfg.hat)+'</span>';if(cfg.glasses)h+='<span class="acc glasses">'+esc(cfg.glasses)+'</span>';if(cfg.sticker)h+='<span class="acc sticker">'+esc(cfg.sticker)+'</span>';return h}
+function apply(pop){
+  var face=d.querySelector("#bigMelon .melon-face");if(face)face.innerHTML=heroHTML();
+  var p=d.getElementById("msPreview");if(p){p.innerHTML=previewHTML();if(pop){p.classList.add("pop");setTimeout(function(){p.classList.remove("pop")},260)}}
+  var tabs=d.getElementById("msTabs");if(tabs)[].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.dataset.k===(apply.cur||"head"))});
+  var panes=d.querySelectorAll(".ms-pane");[].forEach.call(panes,function(pane){pane.classList.toggle("on",pane.dataset.k===(apply.cur||"head"))});
+  var opts=d.querySelectorAll(".ms-opt");[].forEach.call(opts,function(o){o.classList.toggle("on",cfg[o.dataset.k]===o.dataset.v)});
 }
-fab.onclick=function(){lab.classList.add("on")};
-lab.onclick=function(e){if(e.target===lab)lab.classList.remove("on")};
-d.getElementById("mlClose").onclick=function(){lab.classList.remove("on")};
-opts.onclick=function(e){var b=e.target.closest?e.target.closest(".ml-opt"):null;if(!b)return;cfg[b.dataset.k]=b.dataset.v;apply()};
-d.getElementById("mlRand").onclick=function(){for(var k in sets)cfg[k]=sets[k][Math.floor(Math.random()*sets[k].length)];apply()};
-d.getElementById("mlSave").onclick=function(){try{localStorage.setItem("arbuzMelon",JSON.stringify(cfg))}catch(e){}lab.classList.remove("on");toast("Арбуз сохранён! 🍉")};
-d.getElementById("mlShare").onclick=function(){var u=location.origin+location.pathname+"?melon="+encodeURIComponent(btoa(encodeURIComponent(JSON.stringify(cfg))));if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast("Ссылка скопирована!")}).catch(function(){prompt("Ссылка:",u)});else prompt("Ссылка:",u)};
-apply();
+var fab=d.createElement("button");fab.id="melonFab2";fab.textContent="🎨 Нарядить";d.body.appendChild(fab);
+var lab=d.createElement("div");lab.id="melonLab2";
+var card='<div id="melonCard2"><div id="msHead"><h3>🍉 Мастерская арбуза</h3><button id="msX">✕</button></div><p id="msHint">Наряди арбуза — он сразу появится на сайте.</p><div id="msPreview"></div><div class="ms-tabs" id="msTabs"></div><div id="msPanes"></div><div class="ms-status" id="msStatus">Автосохранение включено ✓</div><div class="ms-actions"><button id="msRand">🎲 СЛУЧАЙНО</button><button class="alt" id="msReset">СБРОС</button><button class="alt" id="msShare">🔗 ССЫЛКА</button></div></div>';
+lab.innerHTML=card;d.body.appendChild(lab);
+var tabs=d.getElementById("msTabs"),panes=d.getElementById("msPanes");
+for(var k in sets){
+  var tb=d.createElement("button");tb.className="ms-tab";tb.dataset.k=k;tb.textContent=labels[k];tabs.appendChild(tb);
+  var pane=d.createElement("div");pane.className="ms-pane";pane.dataset.k=k;var grid=d.createElement("div");grid.className="ms-grid";
+  sets[k].forEach(function(v){var b=d.createElement("button");b.className="ms-opt";b.dataset.k=k;b.dataset.v=v;b.textContent=v||"—";grid.appendChild(b)});
+  pane.appendChild(grid);panes.appendChild(pane);
+}
+apply.cur="head";
+tabs.onclick=function(e){var b=e.target.closest?e.target.closest(".ms-tab"):null;if(!b)return;apply.cur=b.dataset.k;apply(false)};
+panes.onclick=function(e){var b=e.target.closest?e.target.closest(".ms-opt"):null;if(!b)return;cfg[b.dataset.k]=b.dataset.v;save();apply(true);status("Сохранено ✓")};
+function open(){lab.classList.add("on");apply(false)}
+function close(){lab.classList.remove("on")}
+fab.onclick=open;
+d.getElementById("msX").onclick=close;
+lab.onclick=function(e){if(e.target===lab)close()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lab.classList.contains("on"))close()});
+d.getElementById("msRand").onclick=function(){for(var k in sets)cfg[k]=sets[k][Math.floor(Math.random()*sets[k].length)];save();apply(true);status("Случайный арбуз готов ✓")};
+d.getElementById("msReset").onclick=function(){cfg=Object.assign({},def);save();apply(true);status("Сброшено ✓")};
+d.getElementById("msShare").onclick=function(){var u=location.origin+location.pathname+"?melon="+encodeURIComponent(btoa(encodeURIComponent(JSON.stringify(cfg))));var done=function(){status("Ссылка скопирована 🔗")};if(navigator.clipboard)navigator.clipboard.writeText(u).then(done).catch(function(){prompt("Твоя ссылка:",u)});else prompt("Твоя ссылка:",u)};
+apply(false);
 })();
 </script></body>
 </html>
