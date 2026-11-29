@@ -11453,5 +11453,110 @@ var fc=d.createElement("button");fc.className="chip fav-chip";fc.type="button";f
 var rb=d.createElement("button");rb.className="chip";rb.type="button";rb.textContent="🎲 Случайный";rb.onclick=function(){var cards=[].filter.call(grid.querySelectorAll(".card"),function(c){return c.style.display!=="none"});if(!cards.length)return;var c=cards[Math.floor(Math.random()*cards.length)];c.classList.add("is-picked");setTimeout(function(){c.classList.remove("is-picked")},2200);c.scrollIntoView({behavior:"smooth",block:"center"});toast("🎲 "+key(c))};tb.appendChild(rb);
 var t=d.createElement("div");t.id="favToast";d.body.appendChild(t);
 })();
+</script><style id="clubSkin">
+#clubBtn{position:fixed;right:16px;bottom:186px;z-index:73;padding:11px 16px;border:0;border-radius:999px;background:linear-gradient(90deg,#ff7aa2,#8b7cff);color:#fff;font:800 13px inherit;cursor:pointer;box-shadow:0 12px 32px rgba(255,122,162,.45)}
+#clubModal{position:fixed;inset:0;z-index:82;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,10,6,.86);backdrop-filter:blur(8px)}
+#clubModal.on{display:flex}
+#clubCard{width:min(520px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#2a1233,#0b0714);border:2px solid #ff7aa2;border-radius:30px;padding:20px;color:#f6f0ff;box-shadow:0 30px 90px #000d}
+#clubHead{display:flex;justify-content:space-between;align-items:center}
+#clubHead h3{margin:0;color:#ff9fc0;font-family:'Unbounded',sans-serif;font-size:18px}
+#clubX{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,154,192,.5);background:rgba(11,7,20,.8);color:#ff9fc0;font-size:19px;cursor:pointer}
+.club-tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0;padding-bottom:6px}
+.club-tab{flex:none;padding:9px 13px;border-radius:999px;border:1px solid rgba(255,154,192,.3);background:rgba(11,7,20,.7);color:#d9cfe8;font:800 12px inherit;cursor:pointer;white-space:nowrap}
+.club-tab.on{background:#ff9fc0;color:#1a0d15;border-color:transparent}
+.club-pane{display:none}.club-pane.on{display:block;animation:clubFade .22s}
+@keyframes clubFade{from{opacity:0;transform:translateY(6px)}}
+.club-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,154,192,.2);border-radius:20px;padding:14px;margin-bottom:10px}
+.club-box b{color:#ff9fc0}
+.club-btn{padding:10px 14px;border-radius:999px;border:0;background:linear-gradient(90deg,#ff7aa2,#8b7cff);color:#fff;font-weight:800;cursor:pointer;margin:4px 5px 0 0}
+.club-btn.alt{background:transparent;border:1px solid #ff9fc0;color:#ff9fc0}
+.club-inp{width:80px;padding:10px;border-radius:12px;border:1px solid #ff7aa2;background:#160b22;color:#f6f0ff;font:inherit}
+.club-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+.club-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
+.club-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7aa2,#8b7cff)}
+.club-ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.club-ach div{padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.12);font-size:12px;opacity:.45}
+.club-ach div.got{opacity:1;border-color:#ff9fc0;background:rgba(255,154,192,.12)}
+.small{font-size:11px;opacity:.7;color:#d9cfe8}
+#clubToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:83;padding:11px 18px;border-radius:999px;border:1px solid #ff9fc0;background:rgba(26,13,21,.96);color:#f6f0ff;font-weight:800;font-size:13px;opacity:0;pointer-events:none;transition:.25s}
+#clubToast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){#clubBtn{right:10px;bottom:186px}#clubCard{padding:16px}#clubToast{bottom:150px}}
+</style>
+<script>
+(function(){
+var d=document,KEY='arbuzClub',def={coins:0,bank:0,flips:0,wins:0,streak:0,best:0,lastBonus:'',lastDay:'',days:0,hist:[],ach:{},promos:{},quests:{},serverSeed:Math.random().toString(36).slice(2),clientSeed:'arbuz',nonce:0};
+var s;try{s=Object.assign({},def,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){s=Object.assign({},def)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var tt,toastEl;
+function toast(t){if(!toastEl){toastEl=d.createElement('div');toastEl.id='clubToast';d.body.appendChild(toastEl)}toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},2200)}
+function today(){return new Date().toISOString().slice(0,10)}
+if(s.lastDay!==today()){s.lastDay=today();s.days=(s.days||0)+1;save()}
+var btn=d.createElement('button');btn.id='clubBtn';btn.textContent='🎯 Клуб';d.body.appendChild(btn);
+var mod=d.createElement('div');mod.id='clubModal';mod.innerHTML='<div id="clubCard"><div id="clubHead"><h3>🎯 Арбузный клуб</h3><button id="clubX">✕</button></div><div class="club-tabs" id="clubTabs"><button class="club-tab on" data-p="coin">🪙 Монетка</button><button class="club-tab" data-p="quest">📋 Задания</button><button class="club-tab" data-p="ach">🏆 Достижения</button><button class="club-tab" data-p="me">👤 Профиль</button></div><div id="clubPanes"></div></div>';d.body.appendChild(mod);
+var panes=d.getElementById('clubPanes'),cur='coin';
+for(var k in {coin:1,quest:1,ach:1,me:1}){var p=d.createElement('div');p.className='club-pane'+(k==='coin'?' on':'');p.dataset.p=k;panes.appendChild(p)}
+d.getElementById('clubTabs').onclick=function(e){var b=e.target.closest?e.target.closest('.club-tab'):null;if(!b)return;cur=b.dataset.p;[].forEach.call(d.querySelectorAll('.club-tab'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(panes.children,function(x){x.classList.toggle('on',x.dataset.p===cur)});render()};
+function open(){mod.classList.add('on');render()}
+function close(){mod.classList.remove('on')}
+btn.onclick=open;d.getElementById('clubX').onclick=close;mod.onclick=function(e){if(e.target===mod)close()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mod.classList.contains('on'))close()});
+function ach(id,name){if(!s.ach[id]){s.ach[id]=1;toast('🏆 '+name);save()}}
+function addCoins(n,why){s.coins+=n;s.bank+=n;s.hist.unshift({t:Date.now(),n:n,w:why});if(s.hist.length>30)s.hist.length=30;save()}
+function render(){
+ var p=d.querySelector('.club-pane[data-p="'+cur+'"]');if(!p)return;
+ if(cur==='coin'){
+  var win=s.flips?Math.round(s.wins/s.flips*100):0;
+  p.innerHTML='<div class="club-box"><b>Баланс:</b> '+s.coins+' монет · побед '+s.wins+'/'+s.flips+' ('+win+'%)<div class="small">Бесплатная валюта клуба. Не влияет на арбузные рубли.</div></div>'+
+  '<div class="club-box"><b>Орёл или решка</b><div style="margin-top:10px"><button class="club-btn" data-side="О">🅾 Орел</button><button class="club-btn alt" data-side="Р">🔴 Решка</button></div><input class="club-inp" id="clubBet" type="number" min="1" max="9999" value="10"><button class="club-btn" id="clubFlip">КРУТИТЬ ×2</button><div class="small">Шанс 47,5%. Исход считается из SHA-256(server seed | client seed | nonce) до анимации.</div><div id="clubResult" class="club-row" style="display:none"></div></div>'+
+  '<div class="club-box"><b>Provably Fair</b><div class="small">server: '+s.serverSeed.slice(0,12)+'… · client: '+s.clientSeed+' · nonce '+s.nonce+'</div><button class="club-btn alt" id="clubNewSeed">Новый seed</button></div>'+
+  '<div class="club-box"><b>История</b>'+(s.hist.length?s.hist.slice(0,8).map(function(x){return '<div class="club-row"><span>'+new Date(x.t).toLocaleTimeString('ru-RU')+' · '+x.w+'</span><b>'+(x.n>0?'+':'')+x.n+'</b></div>'}).join(''):'<div class="small">Пока пусто</div>')+'</div>';
+  p.onclick=function(e){
+   var side=e.target.closest?e.target.closest('[data-side]'):null;
+   if(side){p.querySelector('#clubBet').dataset.side=side.dataset.side;side.classList.add('on');return}
+   if(e.target.id==='clubNewSeed'){s.serverSeed=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);s.nonce=0;save();render();toast('Новый seed');return}
+   if(e.target.id==='clubFlip')flip(p);
+  };
+ }
+ if(cur==='quest'){
+  var q=s.quests||{},r1=s.flips>=3,r2=s.days>=2,r3=s.coins>=200;
+  p.innerHTML='<div class="club-box"><b>Задания на сегодня</b><div class="small">Награды приходят в монетах клуба.</div>'+
+  '<div class="club-row"><span>Сделать 3 броска монетки</span><button class="club-btn" data-q="q1"'+(q.q1||!r1?' disabled':'')+'>'+(q.q1?'✓ '+50:'+50')+'</button></div>'+
+  '<div class="club-row"><span>Заходить 2 дня подряд</span><button class="club-btn" data-q="q2"'+(q.q2||!r2?' disabled':'')+'>'+(q.q2?'✓ '+60:'+60')+'</button></div>'+
+  '<div class="club-row"><span>Накопить 200 монет</span><button class="club-btn" data-q="q3"'+(q.q3||!r3?' disabled':'')+'>'+(q.q3?'✓ '+80:'+80')+'</button></div></div>'+
+  '<div class="club-box"><b>Промокоды</b><input class="club-inp" id="clubPromo" placeholder="КОД" style="width:140px"><button class="club-btn" id="clubPromoGo">Активировать</button><div class="small">ARBUZ +200 · MELON777 +500 · CLUB +300 — один раз.</div></div>'+
+  '<div class="club-box"><b>Бонус дня</b><button class="club-btn" id="clubBonus"'+(s.lastBonus===today()?' disabled':'')+'>'+(s.lastBonus===today()?'Уже взят ✓':'Забрать +100')+'</button></div>';
+  p.onclick=function(e){
+   var b=e.target.closest?e.target.closest('[data-q]'):null;
+   if(b){var id=b.dataset.q,rw={q1:50,q2:60,q3:80}[id];if(!s.quests[id]){s.quests[id]=1;addCoins(rw,'Задание');toast('Задание выполнено +'+rw);render()}return}
+   if(e.target.id==='clubBonus'&&s.lastBonus!==today()){s.lastBonus=today();addCoins(100,'Бонус дня');toast('Бонус +100 🍉');render();return}
+   if(e.target.id==='clubPromoGo'){var c=d.getElementById('clubPromo').value.trim().toUpperCase(),v={ARBUZ:200,MELON777:500,CLUB:300}[c];if(!v){toast('Такого кода нет');return}if(s.promos[c]){toast('Код уже использован');return}s.promos[c]=1;addCoins(v,'Промокод '+c);toast('Промокод +'+v);render()}
+  };
+ }
+ if(cur==='ach'){
+  var list=[['first','Первый бросок','Сделай 1 бросок',s.flips>=1],['wins5','5 побед','Выиграй 5 раз',s.wins>=5],['f10','10 бросков','Сделай 10 бросков',s.flips>=10],['streak3','Серия 3','3 победы подряд',s.streak>=3],['rich','Богач','1000 монет',s.coins>=1000],['days3','Постоянство','3 дня подряд',s.days>=3]];
+  list.forEach(function(a){if(a[3])ach(a[0],a[1])});
+  p.innerHTML='<div class="club-box"><b>Достижения</b><div class="club-ach">'+list.map(function(a){return '<div class="'+(s.ach[a[0]]?'got':'')+'"><b>'+a[1]+'</b><br>'+a[2]+'</div>'}).join('')+'</div></div>';
+ }
+ if(cur==='me'){
+  var lvl=Math.floor((s.bank||0)/500)+1,need=500-((s.bank||0)%500),wr=s.flips?Math.round(s.wins/s.flips*100):0;
+  p.innerHTML='<div class="club-box"><b>Уровень '+lvl+'</b><div class="club-bar"><i style="width:'+(100-need/5)+'%"></i></div><div class="small">До следующего уровня '+need+' монет</div></div>'+
+  '<div class="club-box"><div class="club-row"><span>Монет</span><b>'+s.coins+'</b></div><div class="club-row"><span>Всего заработано</span><b>'+s.bank+'</b></div><div class="club-row"><span>Бросков / побед</span><b>'+s.flips+' / '+s.wins+'</b></div><div class="club-row"><span>Винрейт</span><b>'+wr+'%</b></div><div class="club-row"><span>Лучшая серия</span><b>'+s.best+'</b></div><div class="club-row"><span>Дней подряд</span><b>'+s.days+'</b></div></div>'+
+  '<div class="club-box"><button class="club-btn alt" id="clubReset">Сбросить данные клуба</button></div>';
+  p.onclick=function(e){if(e.target.id==='clubReset'){if(confirm('Сбросить данные клуба?')){localStorage.removeItem(KEY);s=Object.assign({},def);save();render();toast('Сброшено')}}};
+ }
+}
+async function flip(p){
+ var bet=Number(d.getElementById('clubBet').value)||0,side=d.getElementById('clubBet').dataset.side;
+ if(!side){toast('Выбери орёл или решку');return}
+ if(bet<1||bet>s.coins){toast('Не хватает монет');return}
+ var str=s.serverSeed+'|'+s.clientSeed+'|'+s.nonce,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)),hex=[].map.call(new Uint8Array(buf),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+ s.nonce++;var first=parseInt(hex.slice(0,2),16),win=first<121,got=win?Math.round(bet*2):0;
+ s.coins=s.coins-bet+got;s.flips++;if(win){s.wins++;s.streak++;if(s.streak>s.best)s.best=s.streak}else{s.streak=0}
+ s.hist.unshift({t:Date.now(),n:got-bet,w:'Монетка '+(win?'победа':'поражение')});if(s.hist.length>30)s.hist.length=30;save();
+ ach('first','Первый бросок');ach('wins5','5 побед');ach('f10','10 бросков');ach('streak3','Серия 3');ach('rich','Богач');
+ var r=d.getElementById('clubResult');if(r){r.style.display='flex';r.innerHTML='<span>'+(win?'🎉 ПОБЕДА +'+got:'💔 ПОРАЖЕНИЕ')+' · '+side+' · #'+hex.slice(0,8)+'</span><b>'+(got-bet)+'</b>'}
+ render();
+}
+})();
 </script></body>
 </html>
