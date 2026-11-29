@@ -2374,11 +2374,10 @@ body.light .upg-feed__who { color: #0d2b19; }
 
 <div class="marquee">
   <div class="marquee__row">
-    <span>PEREPRODAZHNIKI 🍉 ОПТОМ И В РОЗНИЦУ 🍉 ДОСТАВКА 2 ЧАСА 🍉 ХАЛЯЛЬНЫЕ АРБУЗЫ (КРОМЕ СВИНОГО) 🍉</span>
-    <span>PEREPRODAZHNIKI 🍉 ОПТОМ И В РОЗНИЦУ 🍉 ДОСТАВКА 2 ЧАСА 🍉 ХАЛЯЛЬНЫЕ АРБУЗЫ (КРОМЕ СВИНОГО) 🍉</span>
+    <span class="mq-item"><b>🍉 ЖИВАЯ ЛЕНТА</b><i>Бабушка Зина одобрила наценку</i><span class="sep">✦</span><i>Арбуз не виноват, он просто сочный</i></span>
+    <span class="mq-item"><b>🍉 ЖИВАЯ ЛЕНТА</b><i>Бабушка Зина одобрила наценку</i><span class="sep">✦</span><i>Арбуз не виноват, он просто сочный</i></span>
   </div>
 </div>
-
 <header class="header">
   <a class="logo" href="#top">
     <span class="logo__melon">🍉</span>
@@ -11440,6 +11439,25 @@ try{
   if(cfg.sticker)html+='<span class="acc sticker">'+esc(cfg.sticker)+'</span>';
   face.innerHTML=html;
 }catch(err){}
+})();
+</script><style id="liveLine">
+.marquee{padding:9px 0;background:linear-gradient(90deg,rgba(4,16,9,.96),rgba(18,53,31,.92),rgba(4,16,9,.96));border-bottom:1px solid rgba(220,255,140,.28)}
+.marquee__row{animation:slide 38s linear infinite}
+.marquee:hover .marquee__row{animation-play-state:paused}
+.mq-item{display:inline-flex;align-items:center;gap:12px;margin-right:42px;font-size:13px;font-weight:800;white-space:nowrap}
+.mq-item b{background:linear-gradient(90deg,#4dff7d,#dcff90,#ff7aa2);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mShine 6s linear infinite}
+@keyframes mShine{to{background-position:200% 0}}
+.mq-item i{font-style:normal;color:#dfffc0;text-shadow:0 0 16px rgba(220,255,140,.45);transition:opacity .3s,transform .3s}
+.mq-item .sep{color:#ff7aa2;font-size:15px}
+.marquee.swap .mq-item i{opacity:0;transform:translateY(-7px)}
+@media(max-width:700px){.mq-item{font-size:11px;gap:8px;margin-right:28px}}
+</style>
+<script>
+(function(){
+var d=document,mq=d.querySelector(".marquee"),els=d.querySelectorAll(".mq-item i");
+var lines=["Бабушка Зина одобрила наценку","Арбуз не виноват, он просто сочный","Семечки включены в стоимость","100% перепродажа, 0% совести","Курьер приходит с весами и бабушкой","Оно само упало в корзину","Сочность зашкалила, поздравляем","Мы не выращиваем — мы перепродаём","Голосуй за сочный, бабушка обидится","Один арбуз сезона. Реально один."],k=0;
+function next(){if(!mq||!els.length)return;mq.classList.add("swap");setTimeout(function(){k=(k+1)%lines.length;var a=lines[k],b=lines[(k+1)%lines.length];if(els[0])els[0].textContent=a;if(els[1])els[1].textContent=b;if(els[2])els[2].textContent=a;if(els[3])els[3].textContent=b;mq.classList.remove("swap")},300)}
+setInterval(next,6500);
 })();
 </script></body>
 </html>
