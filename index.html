@@ -11427,7 +11427,7 @@ body.tab-hidden *{animation-play-state:paused!important}
 <script>
 (function(){
 try{
-  var cfg=JSON.parse(localStorage.getItem("arbuzMelon")||"null");
+  var cfg=null;try{var q=new URLSearchParams(location.search).get("melon");if(q)cfg=JSON.parse(decodeURIComponent(atob(q)))}catch(err){}if(!cfg)cfg=JSON.parse(localStorage.getItem("arbuzMelon")||"null");
   if(!cfg||typeof cfg!=="object")return;
   var face=document.querySelector("#bigMelon .melon-face");if(!face)return;
   var e={"●":"normal","✦":"spark","•":"sleepy","◉":"wink"},m={"⌣":"smile","▿":"open","◡":"grin","—":"flat","😋":"yummy"};
