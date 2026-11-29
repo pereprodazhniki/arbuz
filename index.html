@@ -11410,22 +11410,10 @@ d.querySelectorAll(".card,.meme").forEach(function(el){
 }
 body.tab-hidden *{animation-play-state:paused!important}
 </style>
-<script>document.addEventListener("visibilitychange",function(){document.body.classList.toggle("tab-hidden",document.hidden)});</script><style id="melonStudio3">
-#melonFab2{position:fixed;right:16px;bottom:140px;z-index:72;padding:11px 16px;border:0;border-radius:999px;background:linear-gradient(90deg,#4dff7d,#dcff90);color:#07140c;font:800 13px inherit;cursor:pointer;box-shadow:0 12px 32px rgba(77,255,125,.5);transition:transform .2s}
-#melonFab2:hover{transform:scale(1.06)}
-#melonLab2{position:fixed;inset:0;z-index:81;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,10,6,.84);backdrop-filter:blur(9px)}
-#melonLab2.on{display:flex;animation:msFade .25s}
-@keyframes msFade{from{opacity:0}to{opacity:1}}
-#melonCard2{position:relative;width:min(520px,100%);max-height:94vh;overflow:auto;background:linear-gradient(160deg,rgba(22,73,42,.97),rgba(7,22,13,.98));border:2px solid #dcff90;border-radius:30px;padding:22px;color:#effff4;box-shadow:0 30px 90px #000d,0 0 50px rgba(77,255,125,.2)}
-#msHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#msHead h3{margin:0;color:#dcff90;font-family:'Unbounded',sans-serif;font-size:19px}
-#msX{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid rgba(220,255,140,.5);background:rgba(7,22,13,.8);color:#dcff90;font-size:20px;cursor:pointer}
-#msHint{margin:6px 0 0;color:#c9efd6;font-size:12px}
-#msPreview{position:relative;width:min(230px,64vw);aspect-ratio:1/1.15;margin:14px auto 8px;container-type:inline-size;display:grid;place-items:center}
-#msPreview .melon{width:100%!important;aspect-ratio:1/1.15!important;animation:none!important;transform:none!important;margin:0!important;filter:drop-shadow(0 14px 24px rgba(77,255,125,.4))!important;transition:transform .25s}
-#msPreview.pop .melon{transform:scale(1.07) rotate(5deg)!important}
-.melon--clickable{container-type:inline-size}.melon-face{font-size:1cqw}
-.melon-face .acc{position:absolute;line-height:1;pointer-events:none;transition:.25s}
+<script>document.addEventListener("visibilitychange",function(){document.body.classList.toggle("tab-hidden",document.hidden)});</script><style id="melonLook">
+.melon--clickable{container-type:inline-size}
+.melon-face{font-size:1cqw}
+.melon-face .acc{position:absolute;line-height:1;pointer-events:none}
 .melon-face .hat{top:-14%;left:50%;transform:translateX(-50%);font-size:15em}
 .melon-face .glasses{top:44%;left:50%;transform:translate(-50%,-50%);font-size:16em;white-space:nowrap}
 .melon-face .sticker{bottom:2%;right:2%;font-size:12em}
@@ -11436,67 +11424,22 @@ body.tab-hidden *{animation-play-state:paused!important}
 .melon-face[data-mouth="grin"] .mouth{border-width:5px;border-radius:0;height:8%}
 .melon-face[data-mouth="flat"] .mouth{border-width:3px;border-radius:0;height:0}
 .melon-face[data-mouth="yummy"] .mouth{width:18%;height:14%;border:0;background:#0a1a10;border-radius:50%;top:55%}
-.ms-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
-.ms-tabs::-webkit-scrollbar{display:none}
-.ms-tab{flex:none;padding:9px 13px;border-radius:999px;border:1px solid rgba(220,255,140,.3);background:rgba(7,22,13,.7);color:#c9efd6;font:800 12px inherit;cursor:pointer;white-space:nowrap}
-.ms-tab.on{background:#dcff90;color:#07140c;border-color:transparent}
-.ms-pane{display:none}.ms-pane.on{display:block;animation:msFade .2s}
-.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;margin:6px 0 4px}
-.ms-opt{min-height:50px;border-radius:15px;border:1px solid rgba(220,255,140,.25);background:rgba(7,22,13,.75);color:#effff4;font-size:22px;cursor:pointer;transition:.2s}
-.ms-opt:hover{border-color:#dcff90;transform:translateY(-2px)}
-.ms-opt.on{border-color:#dcff90;background:rgba(77,255,125,.25);box-shadow:0 0 18px rgba(77,255,125,.35)}
-.ms-status{text-align:center;min-height:17px;color:#dcff90;font-size:12px;font-weight:800}
-.ms-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.ms-actions button{flex:1;min-width:110px;padding:12px;border-radius:999px;border:0;background:linear-gradient(90deg,#4dff7d,#dcff90);color:#07140c;font-weight:900;cursor:pointer}
-.ms-actions button.alt{background:transparent;border:1px solid #dcff90;color:#dcff90}
-@media(max-width:700px){#melonCard2{padding:16px;border-radius:24px}#melonFab2{right:10px;bottom:140px}}
 </style>
 <script>
 (function(){
-var d=document,def={eye:"●",mouth:"⌣",hat:"",glasses:"",sticker:""},cfg=Object.assign({},def);
-try{var q=new URLSearchParams(location.search).get("melon");if(q)cfg=Object.assign(cfg,JSON.parse(decodeURIComponent(atob(q))))}catch(e){}
-try{var s=JSON.parse(localStorage.getItem("arbuzMelon")||"null");if(s&&typeof s==="object")cfg=Object.assign(cfg,s)}catch(e){}
-var sets={eye:["●","✦","•","◉"],mouth:["⌣","▿","◡","—","😋"],hat:["","👑","🎩","🧢","🎀"],glasses:["","🕶️","👓"],sticker:["","🔥","✨","💎","🍉"]};
-var labels={eye:"Глаза",mouth:"Рот",hat:"Шляпа",glasses:"Очки",sticker:"Наклейка"};
-var eyeMap={"●":"normal","✦":"spark","•":"sleepy","◉":"wink"},mouthMap={"⌣":"smile","▿":"open","◡":"grin","—":"flat","😋":"yummy"};
-var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var statusTimer;
-function status(t){var e=d.getElementById("msStatus");if(!e)return;e.textContent=t;clearTimeout(statusTimer);statusTimer=setTimeout(function(){e.textContent="Автосохранение включено ✓"},2400)}
-function save(){try{localStorage.setItem("arbuzMelon",JSON.stringify(cfg))}catch(e){}}
-function faceHTML(){var h='<span class="leaf">🍃</span><i class="eye left"></i><i class="eye right"></i><b class="mouth"></b>';if(cfg.hat)h+='<span class="acc hat">'+esc(cfg.hat)+'</span>';if(cfg.glasses)h+='<span class="acc glasses">'+esc(cfg.glasses)+'</span>';if(cfg.sticker)h+='<span class="acc sticker">'+esc(cfg.sticker)+'</span>';return h}
-function apply(pop){
-  var face=d.querySelector("#bigMelon .melon-face");
-  if(face){face.dataset.eye=eyeMap[cfg.eye]||"normal";face.dataset.mouth=mouthMap[cfg.mouth]||"smile";face.innerHTML=faceHTML()}
-  var p=d.getElementById("msPreview");
-  if(p){p.innerHTML="";var hero=d.getElementById("bigMelon");if(hero){var clone=hero.cloneNode(true);clone.removeAttribute("id");p.appendChild(clone)}if(pop){p.classList.add("pop");setTimeout(function(){p.classList.remove("pop")},280)}}
-  var panes=d.querySelectorAll(".ms-pane");[].forEach.call(panes,function(pane){pane.classList.toggle("on",pane.dataset.k===(apply.cur||"head"))});
-  var tabs=d.querySelectorAll(".ms-tab");[].forEach.call(tabs,function(b){b.classList.toggle("on",b.dataset.k===(apply.cur||"head"))});
-  var opts=d.querySelectorAll(".ms-opt");[].forEach.call(opts,function(o){o.classList.toggle("on",cfg[o.dataset.k]===o.dataset.v)});
-}
-var fab=d.createElement("button");fab.id="melonFab2";fab.textContent="🎨 Нарядить";d.body.appendChild(fab);
-var lab=d.createElement("div");lab.id="melonLab2";
-lab.innerHTML='<div id="melonCard2"><div id="msHead"><h3>🍉 Мастерская арбуза</h3><button id="msX">✕</button></div><p id="msHint">Наряди арбуза — изменения сразу видны и на сайте, и здесь.</p><div id="msPreview"></div><div class="ms-tabs" id="msTabs"></div><div id="msPanes"></div><div class="ms-status" id="msStatus">Автосохранение включено ✓</div><div class="ms-actions"><button id="msRand">🎲 СЛУЧАЙНО</button><button class="alt" id="msReset">СБРОС</button><button class="alt" id="msShare">🔗 ССЫЛКА</button></div></div>';
-d.body.appendChild(lab);
-var tabs=d.getElementById("msTabs"),panes=d.getElementById("msPanes");
-for(var k in sets){
-  var tb=d.createElement("button");tb.className="ms-tab";tb.dataset.k=k;tb.textContent=labels[k];tabs.appendChild(tb);
-  var pane=d.createElement("div");pane.className="ms-pane";pane.dataset.k=k;var grid=d.createElement("div");grid.className="ms-grid";
-  sets[k].forEach(function(v){var b=d.createElement("button");b.className="ms-opt";b.dataset.k=k;b.dataset.v=v;b.textContent=v||"—";grid.appendChild(b)});
-  pane.appendChild(grid);panes.appendChild(pane);
-}
-apply.cur="head";
-tabs.onclick=function(e){var b=e.target.closest?e.target.closest(".ms-tab"):null;if(!b)return;apply.cur=b.dataset.k;apply(false)};
-panes.onclick=function(e){var b=e.target.closest?e.target.closest(".ms-opt"):null;if(!b)return;cfg[b.dataset.k]=b.dataset.v;save();apply(true);status("Сохранено ✓")};
-function open(){lab.classList.add("on");apply(false)}
-function close(){lab.classList.remove("on")}
-fab.onclick=open;
-d.getElementById("msX").onclick=close;
-lab.onclick=function(e){if(e.target===lab)close()};
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lab.classList.contains("on"))close()});
-d.getElementById("msRand").onclick=function(){for(var k in sets)cfg[k]=sets[k][Math.floor(Math.random()*sets[k].length)];save();apply(true);status("Случайный арбуз готов ✓")};
-d.getElementById("msReset").onclick=function(){cfg=Object.assign({},def);save();apply(true);status("Сброшено ✓")};
-d.getElementById("msShare").onclick=function(){var u=location.origin+location.pathname+"?melon="+encodeURIComponent(btoa(encodeURIComponent(JSON.stringify(cfg))));var done=function(){status("Ссылка скопирована 🔗")};if(navigator.clipboard)navigator.clipboard.writeText(u).then(done).catch(function(){prompt("Твоя ссылка:",u)});else prompt("Твоя ссылка:",u)};
-apply(false);
+try{
+  var cfg=JSON.parse(localStorage.getItem("arbuzMelon")||"null");
+  if(!cfg||typeof cfg!=="object")return;
+  var face=document.querySelector("#bigMelon .melon-face");if(!face)return;
+  var e={"●":"normal","✦":"spark","•":"sleepy","◉":"wink"},m={"⌣":"smile","▿":"open","◡":"grin","—":"flat","😋":"yummy"};
+  face.dataset.eye=e[cfg.eye]||"normal";face.dataset.mouth=m[cfg.mouth]||"smile";
+  var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  var html='<span class="leaf">🍃</span><i class="eye left"></i><i class="eye right"></i><b class="mouth"></b>';
+  if(cfg.hat)html+='<span class="acc hat">'+esc(cfg.hat)+'</span>';
+  if(cfg.glasses)html+='<span class="acc glasses">'+esc(cfg.glasses)+'</span>';
+  if(cfg.sticker)html+='<span class="acc sticker">'+esc(cfg.sticker)+'</span>';
+  face.innerHTML=html;
+}catch(err){}
 })();
 </script></body>
 </html>
