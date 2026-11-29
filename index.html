@@ -11507,7 +11507,7 @@ function render(){
  if(cur==='coin'){
   var win=s.flips?Math.round(s.wins/s.flips*100):0;
   p.innerHTML='<div class="club-box"><b>Баланс:</b> '+s.coins+' монет · побед '+s.wins+'/'+s.flips+' ('+win+'%)<div class="small">Бесплатная валюта клуба. Не влияет на арбузные рубли.</div></div>'+
-  '<div class="club-box"><b>Орёл или решка</b><div style="margin-top:10px"><button class="club-btn" data-side="О">🅾 Орел</button><button class="club-btn alt" data-side="Р">🔴 Решка</button></div><input class="club-inp" id="clubBet" type="number" min="1" max="9999" value="10"><button class="club-btn" id="clubFlip">КРУТИТЬ ×2</button><div class="small">Шанс 47,5%. Исход считается из SHA-256(server seed | client seed | nonce) до анимации.</div><div id="clubResult" class="club-row" style="display:none"></div></div>'+
+  '<div class="club-box"><b>Орёл или решка</b><div style="margin-top:10px"><button class="club-btn" data-side="О">🅾 Орел</button><button class="club-btn alt" data-side="Р">🔴 Решка</button></div><input class="club-inp" id="clubBet" type="number" min="1" max="9999" value="10"><button class="club-btn" id="clubFlip">КРУТИТЬ ×2</button><div class="small">Шанс 47,5%. Исход считается из SHA-256(server seed | client seed | nonce) до анимации.</div><div id="clubResult" class="club-row" style="display:'+(s.last?'flex':'none')+'">'+(s.last?'<span>'+s.last.text+'</span><b>'+s.last.n+'</b>':'')+'</div></div>'+
   '<div class="club-box"><b>Provably Fair</b><div class="small">server: '+s.serverSeed.slice(0,12)+'… · client: '+s.clientSeed+' · nonce '+s.nonce+'</div><button class="club-btn alt" id="clubNewSeed">Новый seed</button></div>'+
   '<div class="club-box"><b>История</b>'+(s.hist.length?s.hist.slice(0,8).map(function(x){return '<div class="club-row"><span>'+new Date(x.t).toLocaleTimeString('ru-RU')+' · '+x.w+'</span><b>'+(x.n>0?'+':'')+x.n+'</b></div>'}).join(''):'<div class="small">Пока пусто</div>')+'</div>';
   p.onclick=function(e){
@@ -11554,7 +11554,7 @@ async function flip(p){
  s.coins=s.coins-bet+got;s.flips++;if(win){s.wins++;s.streak++;if(s.streak>s.best)s.best=s.streak}else{s.streak=0}
  s.hist.unshift({t:Date.now(),n:got-bet,w:'Монетка '+(win?'победа':'поражение')});if(s.hist.length>30)s.hist.length=30;save();
  ach('first','Первый бросок');ach('wins5','5 побед');ach('f10','10 бросков');ach('streak3','Серия 3');ach('rich','Богач');
- var r=d.getElementById('clubResult');if(r){r.style.display='flex';r.innerHTML='<span>'+(win?'🎉 ПОБЕДА +'+got:'💔 ПОРАЖЕНИЕ')+' · '+side+' · #'+hex.slice(0,8)+'</span><b>'+(got-bet)+'</b>'}
+ s.last={text:(win?'🎉 ПОБЕДА +'+got:'💔 ПОРАЖЕНИЕ')+' · '+side+' · #'+hex.slice(0,8),n:got-bet};var r=d.getElementById('clubResult');if(r){r.style.display='flex';r.innerHTML='<span>'+s.last.text+'</span><b>'+s.last.n+'</b>'}
  render();
 }
 })();
