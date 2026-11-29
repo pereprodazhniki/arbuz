@@ -11405,38 +11405,7 @@ d.querySelectorAll(".card,.meme").forEach(function(el){
 }
 body.tab-hidden *{animation-play-state:paused!important}
 </style>
-<script>document.addEventListener("visibilitychange",function(){document.body.classList.toggle("tab-hidden",document.hidden)});</script><style id="melonLook">
-.melon--clickable{container-type:inline-size}
-.melon-face{font-size:1cqw}
-.melon-face .acc{position:absolute;line-height:1;pointer-events:none}
-.melon-face .hat{top:-14%;left:50%;transform:translateX(-50%);font-size:15em}
-.melon-face .glasses{top:44%;left:50%;transform:translate(-50%,-50%);font-size:16em;white-space:nowrap}
-.melon-face .sticker{bottom:2%;right:2%;font-size:12em}
-.melon-face[data-eye="spark"] .eye::after{background:#fff;box-shadow:0 0 10px #fff,0 0 18px #dcff90}
-.melon-face[data-eye="sleepy"] .eye{height:3%;border-radius:999px;top:40%}
-.melon-face[data-eye="wink"] .eye.right{height:3%;border-radius:999px;top:40%}
-.melon-face[data-mouth="open"] .mouth{width:14%;height:14%;border:0;background:#0a1a10;border-radius:0 0 50% 50%}
-.melon-face[data-mouth="grin"] .mouth{border-width:5px;border-radius:0;height:8%}
-.melon-face[data-mouth="flat"] .mouth{border-width:3px;border-radius:0;height:0}
-.melon-face[data-mouth="yummy"] .mouth{width:18%;height:14%;border:0;background:#0a1a10;border-radius:50%;top:55%}
-</style>
-<script>
-(function(){
-try{
-  var cfg=null;try{var q=new URLSearchParams(location.search).get("melon");if(q)cfg=JSON.parse(decodeURIComponent(atob(q)))}catch(err){}if(!cfg)cfg=JSON.parse(localStorage.getItem("arbuzMelon")||"null");
-  if(!cfg||typeof cfg!=="object")return;
-  var face=document.querySelector("#bigMelon .melon-face");if(!face)return;
-  var e={"●":"normal","✦":"spark","•":"sleepy","◉":"wink"},m={"⌣":"smile","▿":"open","◡":"grin","—":"flat","😋":"yummy"};
-  face.dataset.eye=e[cfg.eye]||"normal";face.dataset.mouth=m[cfg.mouth]||"smile";
-  var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-  var html='<span class="leaf">🍃</span><i class="eye left"></i><i class="eye right"></i><b class="mouth"></b>';
-  if(cfg.hat)html+='<span class="acc hat">'+esc(cfg.hat)+'</span>';
-  if(cfg.glasses)html+='<span class="acc glasses">'+esc(cfg.glasses)+'</span>';
-  if(cfg.sticker)html+='<span class="acc sticker">'+esc(cfg.sticker)+'</span>';
-  face.innerHTML=html;
-}catch(err){}
-})();
-</script><style id="liveLine2">
+<script>document.addEventListener("visibilitychange",function(){document.body.classList.toggle("tab-hidden",document.hidden)});</script><style id="liveLine2">
 .marquee{position:relative;padding:9px 0;background:linear-gradient(90deg,rgba(4,16,9,.96),rgba(18,53,31,.92),rgba(4,16,9,.96));border-bottom:1px solid rgba(220,255,140,.3);overflow:hidden}
 .mq-track{display:flex;width:max-content;animation:mqRoll 72s linear infinite;will-change:transform}
 .mq-track:hover{animation-play-state:paused}
@@ -11467,5 +11436,5 @@ setInterval(function(){
   setTimeout(function(){var chips=t.querySelectorAll(".mq-chip");for(var i=0;i<chips.length;i++){if(Number(chips[i].dataset.i)===pos){var p=pool[next];chips[i].innerHTML='<i>'+p[0]+'</i><b>'+p[1]+'</b><em>✦</em>'}}t.classList.remove("swap")},280);
 },7000);
 })();
-</script></body>
+</script><script>try{localStorage.removeItem("arbuzMelon")}catch(e){}</script></body>
 </html>
