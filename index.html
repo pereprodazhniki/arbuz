@@ -11414,6 +11414,7 @@ body.tab-hidden *{animation-play-state:paused!important}
 (function(){
 var d=document,t=d.getElementById("mqTrack");if(!t)return;
 var pool=[
+["🎄","С Новым годом, бабушка Зина!"],["🎁","Арбуз под ёлкой — лучший подарок"],["❄️","Снег идёт, арбуз ждёт"],["🎅","Санта уже в пути за арбузом"],
 ["🍉","Бабушка Зина одобрила наценку"],["😏","Арбуз не виноват, он просто сочный"],["🌱","Семечки включены в стоимость"],["💚","100% перепродажа, 0% совести"],["🚚","Курьер приходит с весами и бабушкой"],["🛒","Оно само упало в корзину"],["🔥","Сочность зашкалила, поздравляем"],["🤑","Мы не выращиваем — мы перепродаём"],["🗳️","Голосуй за сочный, бабушка обидится"],["🍉","Один арбуз сезона. Реально один."],["😴","Сотрудники не высыпаются, но арбузы перепродают"],["🎩","Наценка на грех, скидка на совесть"],["✨","Арбузный стартап: бабушка — CEO"],["🥲","Покупай, пока бабушка не передумала"]
 ];
 var shown=[0,1,2,3,4,5,6];
@@ -11558,5 +11559,37 @@ async function flip(p){
  render();
 }
 })();
-</script></body>
+</script><style id="nyArbuzSkin">
+#nySnow{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+#nySnow i{position:absolute;top:-30px;color:#fff;opacity:.85;animation:nyFall linear infinite;text-shadow:0 0 10px #fff,0 0 18px rgba(191,233,255,.6)}
+@keyframes nyFall{to{transform:translateY(110vh) rotate(540deg)}}
+#nyGarland{position:fixed;left:0;right:0;top:0;height:7px;z-index:90;background:linear-gradient(90deg,#ff5a6e,#ffd76a,#57e08a,#bfe9ff,#ff5a6e);box-shadow:0 0 18px rgba(255,215,106,.55);pointer-events:none}
+#nyGarland::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 50%,#fff 0 3px,transparent 4px),radial-gradient(circle at 28% 50%,#fff 0 3px,transparent 4px),radial-gradient(circle at 48% 50%,#fff 0 3px,transparent 4px),radial-gradient(circle at 68% 50%,#fff 0 3px,transparent 4px),radial-gradient(circle at 88% 50%,#fff 0 3px,transparent 4px);background-size:20% 100%;animation:nyBlink 1.4s ease-in-out infinite alternate}
+@keyframes nyBlink{to{opacity:.3}}
+.ny-hat{position:absolute;top:-27%;left:23%;width:56%;height:40%;z-index:5;pointer-events:none;transform:rotate(-9deg);filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
+.ny-hat::before{content:"";position:absolute;left:12%;bottom:8%;width:76%;height:86%;background:linear-gradient(150deg,#ff7a8f,#e0193c 60%,#a30924);border-radius:60% 45% 12% 12%;transform:skew(-12deg)}
+.ny-hat::after{content:"";position:absolute;left:0;right:0;bottom:-2%;height:26%;background:linear-gradient(#fff,#e6f4ff);border-radius:999px;box-shadow:0 3px 6px rgba(0,0,0,.2)}
+.ny-pomp{position:absolute;right:-8%;top:-12%;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dbeefc);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.ny-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,215,106,.55);background:rgba(7,22,13,.86);color:#ffd76a;font-weight:900;font-size:12px;box-shadow:0 0 22px rgba(255,215,106,.25);margin-top:8px}
+#nyCount{position:fixed;top:10px;right:12px;z-index:89;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,215,106,.5);background:rgba(7,22,13,.9);color:#ffd76a;font:800 11px Manrope,sans-serif;backdrop-filter:blur(8px)}
+body.tab-hidden #nySnow i,body.tab-hidden #nyGarland::after{animation-play-state:paused!important}
+@media(max-width:700px){.ny-hat{top:-24%;left:20%;width:60%;height:36%}#nyCount{top:9px;right:8px;font-size:10px}}
+</style>
+<script>
+(function(){
+var d=document,b=d.body;
+var g=d.createElement('div');g.id='nyGarland';b.appendChild(g);
+var s=d.createElement('div');s.id='nySnow';b.appendChild(s);
+var flakes=window.innerWidth<700?24:40;
+for(var i=0;i<flakes;i++){var f=d.createElement('i');f.textContent=['❄','❅','✧','✦'][i%4];f.style.left=(Math.random()*100)+'%';f.style.fontSize=(8+Math.random()*15)+'px';f.style.animationDuration=(9+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*22)+'s';f.style.opacity=(.45+Math.random()*.5);s.appendChild(f)}
+var melon=d.getElementById('bigMelon');
+if(melon&&!melon.querySelector('.ny-hat')){var h=d.createElement('span');h.className='ny-hat';h.innerHTML='<span class="ny-pomp"></span>';(melon.querySelector('.melon-face')||melon).appendChild(h)}
+var hero=d.querySelector('.hero');
+if(hero&&!d.querySelector('.ny-badge')){var badge=d.createElement('div');badge.className='ny-badge';badge.innerHTML='🎄 С Новым годом 2027! 🎁';var t=hero.querySelector('h1');if(t)t.parentNode.insertBefore(badge,t.nextSibling);else hero.appendChild(badge)}
+var c=d.createElement('div');c.id='nyCount';b.appendChild(c);
+function tick(){var t=new Date('2027-01-01T00:00:00+03:00')-Date.now();if(t<0)t=0;var days=Math.floor(t/86400000),hh=Math.floor(t%86400000/3600000),mm=Math.floor(t%3600000/60000);c.textContent='🎄 до 2027: '+days+' дн '+hh+' ч '+mm+' мин'}
+tick();setInterval(tick,30000);
+})();
+</script>
+</body>
 </html>
