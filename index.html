@@ -11592,5 +11592,78 @@ function tick(){var t=new Date('2027-01-01T00:00:00+03:00')-Date.now();if(t<0)t=
 tick();setInterval(tick,30000);
 })();
 </script>
+<style id="arbuzUpgradeSkin">
+#dashBtn{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(7,22,13,.9);color:var(--lime);font:800 13px Manrope,sans-serif;cursor:pointer;backdrop-filter:blur(10px)}
+#dashBtn:hover{border-color:var(--lime)}
+#dashModal{position:fixed;inset:0;z-index:88;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,10,6,.88);backdrop-filter:blur(8px)}
+#dashModal.on{display:flex}
+#dashCard{width:min(520px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#143a20,#07160d);border:2px solid var(--lime);border-radius:28px;padding:20px;color:var(--text);box-shadow:0 30px 90px #000c}
+#dashCard h3{margin:0 0 4px;color:var(--lime);font-family:Unbounded,sans-serif;font-size:19px}
+.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.dash-cell{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:12px}
+.dash-cell b{display:block;font-family:Unbounded,sans-serif;font-size:18px;color:var(--lime)}
+.dash-cell span{font-size:11px;color:var(--mute)}
+.dash-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.dash-actions button{flex:1;min-width:110px;padding:11px;border-radius:999px;border:1px solid var(--line);background:rgba(7,22,13,.8);color:var(--ice);font:800 12px Manrope,sans-serif;cursor:pointer}
+.dash-actions button:hover{border-color:var(--lime)}
+#resultCount{font-size:12px;color:var(--mute);margin:0 0 8px 2px}
+.card.ultra-in{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.card.ultra-in.in{opacity:1;transform:none}
+#searchClear{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;z-index:3}
+.search{position:relative}
+#mobileDock a.active{background:rgba(182,240,106,.18);color:var(--lime)}
+@media(max-width:700px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#dashCard{padding:16px}}
+</style>
+<script>
+(function(){
+var D=document,B=D.body;
+var theme=D.getElementById('themeToggle');
+var dash=D.createElement('button');dash.id='dashBtn';dash.textContent='📊 Дашборд';
+if(theme&&theme.parentNode)theme.parentNode.insertBefore(dash,theme);else B.appendChild(dash);
+var mod=D.createElement('div');mod.id='dashModal';mod.innerHTML='<div id="dashCard"><h3>📊 Дашборд арбуза</h3><div class="dash-grid" id="dashGrid"></div><div class="dash-actions" id="dashActions"><button data-a="cat">🍉 Каталог</button><button data-a="fav">❤️ Избранное</button><button data-a="club">🎯 Клуб</button><button data-a="music">🎵 Музыка</button><button data-a="battle">⚔️ Битва</button></div></div>';B.appendChild(mod);
+function sc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){return String(v||0).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function jget(k,f){try{return JSON.parse(localStorage.getItem(k)||'null')||f}catch(e){return f}}
+function vals(){
+ var sid=localStorage.getItem('prz_auth_session_v1'),bal=jget('prz_upgrader_v1|a|'+sid,{});
+ var fav=jget('arbuzFavs',{}),club=jget('arbuzClub',{}),cardList=D.querySelectorAll('#catalogGrid .card').length;
+ var balv=bal.balance||0,favn=Object.keys(fav).filter(function(k){return fav[k]}).length,coins=club.coins||0;
+ var on=D.getElementById('arbOnVal'),track=D.getElementById('musicTrack'),sold=D.getElementById('soldCount');
+ return [['Баланс',num(balv)+' ₽'],['Избранное',favn+' шт'],['Монеты клуба',num(coins)],['Онлайн сейчас',on?on.textContent:'—'],['Товаров в каталоге',cardList+' шт'],['Продано арбузов',sold?sold.textContent:'—'],['Сейчас играет',track?track.textContent.replace(/^\d+\/\d+ · /,''):'—']]
+}
+function renderDash(){D.getElementById('dashGrid').innerHTML=vals().map(function(v){return '<div class="dash-cell"><b>'+sc(v[1])+'</b><span>'+sc(v[0])+'</span></div>'}).join('')}
+function openDash(){mod.classList.add('on');renderDash()}
+function closeDash(){mod.classList.remove('on')}
+dash.onclick=openDash;
+mod.onclick=function(e){if(e.target===mod)closeDash()};
+D.addEventListener('keydown',function(e){if(e.key==='Escape')closeDash()});
+D.getElementById('dashActions').onclick=function(e){var b=e.target.closest?e.target.closest('[data-a]'):null;if(!b)return;var a=b.dataset.a;closeDash();
+ if(a==='cat'){var el=D.getElementById('catalog');if(el)el.scrollIntoView({behavior:'smooth'})}
+ if(a==='fav'){var f=D.querySelector('.fav-chip');if(f)f.click()}
+ if(a==='club'){var c=D.getElementById('clubBtn');if(c)c.click()}
+ if(a==='music'){var m=D.getElementById('musicBtn');if(m)m.click()}
+ if(a==='battle'){var bt=D.querySelector('#cbattle');if(bt)bt.scrollIntoView({behavior:'smooth'})}
+};
+// mobile dock upgrade
+var dock=D.getElementById('mobileDock');
+if(dock){dock.innerHTML='<a href="#catalog"><i>🍉</i>Каталог</a><a href="#game"><i>🎮</i>Игра</a><a href="#upgrader"><i>⚙️</i>Апгрейд</a><a href="#" data-a="club"><i>🎯</i>Клуб</a><a href="#memes"><i>😂</i>Мемы</a>';
+ dock.onclick=function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;if(a.dataset.a==='club'){e.preventDefault();var c=D.getElementById('clubBtn');if(c)c.click()}};
+ if('IntersectionObserver' in D){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;[].forEach.call(dock.querySelectorAll('a[href^="#"]'),function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+x.target.id)})})},{threshold:.2});['catalog','game','upgrader','memes'].forEach(function(id){var el=D.getElementById(id);if(el)io.observe(el)})}}
+// search clear + result count
+var search=D.getElementById('search');
+if(search){var wrap=search.parentNode;if(wrap&&getComputedStyle(wrap).position==='static')wrap.style.position='relative';var cl=D.createElement('button');cl.id='searchClear';cl.type='button';cl.textContent='✕';cl.title='Очистить поиск';cl.onclick=function(){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));search.focus()};if(wrap)wrap.appendChild(cl)}
+var grid=D.getElementById('catalogGrid');
+if(grid){var cnt=D.createElement('div');cnt.id='resultCount';grid.parentNode.insertBefore(cnt,grid);function upd(){var n=0;[].forEach.call(grid.querySelectorAll('.card'),function(c){if(c.style.display!=='none')n++});cnt.textContent='Найдено: '+n+' товаров'}new MutationObserver(upd).observe(grid,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});upd()}
+// card reveal
+if('IntersectionObserver' in D){var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}})},{threshold:.1});function reveal(){[].forEach.call(D.querySelectorAll('#catalogGrid .card:not(.ultra-in)'),function(c,i){c.classList.add('ultra-in');c.style.transitionDelay=(i%6*45)+'ms';cio.observe(c)})}reveal();new MutationObserver(reveal).observe(grid||D.body,{childList:true,subtree:true})}
+// hotkeys
+D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||'').toUpperCase();if(tag==='INPUT'||tag==='TEXTAREA')return;
+ if(e.key==='/'){e.preventDefault();if(search){search.focus();search.scrollIntoView({block:'center'})}}
+ if(e.key.toLowerCase()==='m'){var m=D.getElementById('musicBtn');if(m)m.click()}
+ if(e.key.toLowerCase()==='f'){var f=D.querySelector('.fav-chip');if(f)f.click()}
+ if(e.key.toLowerCase()==='d'){openDash()}
+});
+})();
+</script>
 </body>
 </html>
