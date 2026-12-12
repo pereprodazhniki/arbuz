@@ -11673,17 +11673,22 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
   [].forEach.call(D.querySelectorAll('.nav a[href="#memes"]'),function(a){a.parentNode.removeChild(a)});
   // плавающие кнопки-входы в мемы и клуб
   rm('#memeFab'); rm('#memeLab'); rm('#clubBtn'); rm('#clubModal'); rm('#clubToast');
-  // дашборд: убрать действие «Клуб» и показатель «Монеты клуба» (в т.ч. при перерисовке)
+  // дашборд: убрать действие «Клуб» и показатель «Монеты клуба» при любой перерисовке
   rm('#dashActions button[data-a="club"]');
   var grid=D.getElementById('dashGrid');
+  function stripClub(){
+    if(!grid)return;
+    [].forEach.call(grid.querySelectorAll('.dash-cell'),function(c){
+      if(/клуб/i.test(c.textContent)&&c.parentNode)c.parentNode.removeChild(c)
+    })
+  }
   if(grid){
-    function stripClub(){
-      [].forEach.call(grid.querySelectorAll('.dash-cell'),function(c){
-        if(/клуб/i.test(c.textContent)&&c.parentNode)c.parentNode.removeChild(c)
-      })
-    }
-    if('MutationObserver' in D)new MutationObserver(stripClub).observe(grid,{childList:true,subtree:true});
-    stripClub()
+    stripClub();
+    // держим сильную ссылку, иначе браузер может собрать observer сборщиком мусора
+    window.__arbuzCleanObs=new MutationObserver(stripClub);
+    window.__arbuzCleanObs.observe(grid,{childList:true,subtree:true});
+    var dash=D.getElementById('dashBtn');
+    if(dash){var prev=dash.onclick;dash.onclick=function(e){if(prev)prev(e);stripClub()}}
   }
   // нижняя панель: только Каталог / Игра / Апгрейд / Вверх
   var dock=D.getElementById('mobileDock');
