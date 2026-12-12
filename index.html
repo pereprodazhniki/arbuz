@@ -11671,11 +11671,20 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
   function rm(s){var e=D.querySelector(s);if(e&&e.parentNode)e.parentNode.removeChild(e)}
   // верхняя навигация: убрать ссылку на мемы
   [].forEach.call(D.querySelectorAll('.nav a[href="#memes"]'),function(a){a.parentNode.removeChild(a)});
-  // плавающие кнопки- входы в мемы и клуб
+  // плавающие кнопки-входы в мемы и клуб
   rm('#memeFab'); rm('#memeLab'); rm('#clubBtn'); rm('#clubModal'); rm('#clubToast');
-  // дашборд: убрать действие «Клуб» и показатель «Монеты клуба»
+  // дашборд: убрать действие «Клуб» и показатель «Монеты клуба» (в т.ч. при перерисовке)
   rm('#dashActions button[data-a="club"]');
-  [].forEach.call(D.querySelectorAll('#dashGrid .dash-cell'),function(c){if(/клуб/i.test(c.textContent))c.parentNode.removeChild(c)});
+  var grid=D.getElementById('dashGrid');
+  if(grid){
+    function stripClub(){
+      [].forEach.call(grid.querySelectorAll('.dash-cell'),function(c){
+        if(/клуб/i.test(c.textContent)&&c.parentNode)c.parentNode.removeChild(c)
+      })
+    }
+    if('MutationObserver' in D)new MutationObserver(stripClub).observe(grid,{childList:true,subtree:true});
+    stripClub()
+  }
   // нижняя панель: только Каталог / Игра / Апгрейд / Вверх
   var dock=D.getElementById('mobileDock');
   if(dock){dock.innerHTML='<a href="#catalog"><i>🍉</i>Каталог</a><a href="#game"><i>🎮</i>Игра</a><a href="#upgrader"><i>⚙️</i>Апгрейд</a><a href="#" id="dockTop"><i>⬆️</i>Вверх</a>'}
