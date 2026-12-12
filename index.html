@@ -2397,7 +2397,7 @@ body.light .upg-feed__who { color: #0d2b19; }
         <span class="music__name" id="musicTrack">Арбузный шансон</span>
         <button class="music__nav" id="musicNext" type="button" aria-label="Следующий трек">⏭</button>
       </div>
-      <p class="music__note" id="musicNote">6 треков в стиле русской попсы. По умолчанию выключено.</p>
+      <p class="music__note" id="musicNote">7 треков: пчёлки, Новый год и арбузный вайб. По умолчанию выключено.</p>
       <div class="music__row">
         <button class="music__play" id="musicPlay" type="button">▶ Включить</button>
         <span class="music__vol" id="musicVolOut">45%</span>
@@ -5584,6 +5584,7 @@ var MUSIC = {
 
 /* 5 оригинальных треков «в стиле» — без чужих прав */
 var TRACKS = [
+  { name: "Кто пчёлок уважает", artist: "Stimulvibe", src: "https://archive.org/download/stimulvibe-www.lightaudio.ru/stimulvibe%20%E2%80%94%20%D0%9A%D1%82%D0%BE%20%D0%BF%D1%87%D1%91%D0%BB%D0%BE%D0%BA%20%D1%83%D0%B2%D0%B0%D0%B6%D0%B0%D0%B5%D1%82%20(www.lightaudio.ru).mp3" },
   { name: "Тихая ночь", artist: "Silent Night", src: "https://archive.org/download/SilentNight_330/SilentNightStarr6.mp3" },
   { name: "dfo", artist: "Коста Т", src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/_/V/__-_10_-_dfo.mp3" },
   { name: "Etidorhpa", artist: "Corwin Trails", src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/sic/Etidorhpa.mp3" },
@@ -6095,7 +6096,7 @@ function updateMusicUI() {
   if (note) {
     note.textContent = MUSIC.on
       ? "Играет «" + tr.name + "». Громкость — ползунком ниже."
-      : "6 треков в стиле русской попсы. По умолчанию выключено.";
+      : "7 треков: пчёлки, Новый год и арбузный вайб. По умолчанию выключено.";
   }
   if (volOut) volOut.textContent = MUSIC.vol + "%";
   if (vol) vol.value = MUSIC.vol;
@@ -11669,31 +11670,53 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
 (function(){
   var D=document;
   function rm(s){var e=D.querySelector(s);if(e&&e.parentNode)e.parentNode.removeChild(e)}
-  // верхняя навигация: убрать ссылку на мемы
+  // дашборд больше не нужен
+  rm('#dashBtn'); rm('#dashModal');
+  // глушим горячую клавишу D, которая открывала дашборд
+  D.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if(k!=='d')return;
+    var tg=(e.target&&e.target.tagName||'').toUpperCase();
+    if(tg==='INPUT'||tg==='TEXTAREA')return;
+    e.stopPropagation();
+  },true);
+  // навигация: мемы и клуб убраны ранее — сохраняем это состояние
   [].forEach.call(D.querySelectorAll('.nav a[href="#memes"]'),function(a){a.parentNode.removeChild(a)});
-  // плавающие кнопки-входы в мемы и клуб
   rm('#memeFab'); rm('#memeLab'); rm('#clubBtn'); rm('#clubModal'); rm('#clubToast');
-  // дашборд: убрать действие «Клуб» и показатель «Монеты клуба» при любой перерисовке
-  rm('#dashActions button[data-a="club"]');
-  var grid=D.getElementById('dashGrid');
-  function stripClub(){
-    if(!grid)return;
-    [].forEach.call(grid.querySelectorAll('.dash-cell'),function(c){
-      if(/клуб/i.test(c.textContent)&&c.parentNode)c.parentNode.removeChild(c)
-    })
-  }
-  if(grid){
-    stripClub();
-    // держим сильную ссылку, иначе браузер может собрать observer сборщиком мусора
-    window.__arbuzCleanObs=new MutationObserver(stripClub);
-    window.__arbuzCleanObs.observe(grid,{childList:true,subtree:true});
-    var dash=D.getElementById('dashBtn');
-    if(dash){var prev=dash.onclick;dash.onclick=function(e){if(prev)prev(e);stripClub()}}
-  }
-  // нижняя панель: только Каталог / Игра / Апгрейд / Вверх
   var dock=D.getElementById('mobileDock');
   if(dock){dock.innerHTML='<a href="#catalog"><i>🍉</i>Каталог</a><a href="#game"><i>🎮</i>Игра</a><a href="#upgrader"><i>⚙️</i>Апгрейд</a><a href="#" id="dockTop"><i>⬆️</i>Вверх</a>'}
+  // новый трек — первый, но только один раз (не сбрасываем выбор пользователя)
+  try{
+    if(!localStorage.getItem('arbuzVibeTrack1')){
+      localStorage.setItem('arbuzVibeTrack1','1');
+      localStorage.removeItem('prz_music_track');
+      if(typeof setTrack==='function')setTrack(0,true);
+    }
+  }catch(e){}
+  // новогодний вайб: мягкое свечение и мерцающие звёзды
+  var glow=D.createElement('div');glow.id='nyGlow';D.body.appendChild(glow);
+  var stars=D.createElement('div');stars.id='nyStars';
+  for(var i=0;i<26;i++){
+    var s=D.createElement('i');
+    s.textContent=i%3?'✦':'✧';
+    s.style.left=(Math.random()*100)+'%';
+    s.style.top=(Math.random()*100)+'%';
+    s.style.fontSize=(7+Math.random()*13)+'px';
+    s.style.animationDelay=(-Math.random()*6)+'s';
+    s.style.animationDuration=(3+Math.random()*4)+'s';
+    stars.appendChild(s)
+  }
+  D.body.appendChild(stars);
 })();
 </script>
+<style id="nyVibeSkin">
+#nyGlow{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(60% 50% at 18% 8%,rgba(255,213,106,.16),transparent 70%),radial-gradient(55% 45% at 85% 18%,rgba(255,122,162,.14),transparent 70%),radial-gradient(70% 60% at 50% 100%,rgba(87,224,138,.10),transparent 70%);animation:nyGlowBreath 9s ease-in-out infinite alternate}
+@keyframes nyGlowBreath{to{opacity:.55;transform:scale(1.04)}}
+#nyStars{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#nyStars i{position:absolute;color:#fff4cf;opacity:.75;text-shadow:0 0 10px #ffe9a8;animation:nyTwinkle 4s ease-in-out infinite alternate}
+@keyframes nyTwinkle{to{opacity:.12;transform:scale(.6) rotate(90deg)}}
+.hero__title{text-shadow:0 0 30px rgba(182,240,106,.25)}
+@media(max-width:700px){#nyStars i:nth-child(n+14){display:none}}
+</style>
 </body>
 </html>
