@@ -11665,5 +11665,21 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
 });
 })();
 </script>
+<script id="arbuzCleanTabs">
+(function(){
+  var D=document;
+  function rm(s){var e=D.querySelector(s);if(e&&e.parentNode)e.parentNode.removeChild(e)}
+  // верхняя навигация: убрать ссылку на мемы
+  [].forEach.call(D.querySelectorAll('.nav a[href="#memes"]'),function(a){a.parentNode.removeChild(a)});
+  // плавающие кнопки- входы в мемы и клуб
+  rm('#memeFab'); rm('#memeLab'); rm('#clubBtn'); rm('#clubModal'); rm('#clubToast');
+  // дашборд: убрать действие «Клуб» и показатель «Монеты клуба»
+  rm('#dashActions button[data-a="club"]');
+  [].forEach.call(D.querySelectorAll('#dashGrid .dash-cell'),function(c){if(/клуб/i.test(c.textContent))c.parentNode.removeChild(c)});
+  // нижняя панель: только Каталог / Игра / Апгрейд / Вверх
+  var dock=D.getElementById('mobileDock');
+  if(dock){dock.innerHTML='<a href="#catalog"><i>🍉</i>Каталог</a><a href="#game"><i>🎮</i>Игра</a><a href="#upgrader"><i>⚙️</i>Апгрейд</a><a href="#" id="dockTop"><i>⬆️</i>Вверх</a>'}
+})();
+</script>
 </body>
 </html>
