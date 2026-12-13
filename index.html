@@ -11734,24 +11734,7 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
   var dr=D.createElement('div');dr.id='cozyDrifts';
   dr.innerHTML='<svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path class="deep" d="M0,100 L0,74 Q80,54 150,72 Q230,88 310,64 Q390,46 470,70 Q560,90 640,62 Q720,44 810,70 Q900,88 990,64 Q1080,46 1200,70 L1200,100 Z"/><path class="back" d="M0,100 L0,82 Q70,66 140,84 Q220,98 300,76 Q380,60 460,84 Q550,100 640,74 Q720,58 810,84 Q900,100 990,76 Q1080,60 1200,82 L1200,100 Z"/><path class="front" d="M0,100 L0,90 Q60,78 120,92 Q190,102 260,86 Q330,72 410,92 Q490,102 560,88 Q640,72 720,92 Q800,102 880,86 Q960,73 1040,92 Q1120,102 1200,88 L1200,100 Z"/></svg>';
   var footer=D.querySelector('.footer');
-  if(footer)footer.appendChild(dr);else b.appendChild(dr);
-  // снежинки пропадают только коснувшись сугроба
-  function snowHitsDrift(){
-    if(!snow||!dr)return;
-    var r=dr.getBoundingClientRect();
-    if(r.top>window.innerHeight+40)return;
-    var surface=r.top+r.height*.5;
-    [].slice.call(snow.children).forEach(function(f){
-      if(f.classList.contains('flake-gone'))return;
-      var fr=f.getBoundingClientRect();
-      if(fr.bottom>=surface&&fr.top<=r.bottom+20){
-        f.classList.add('flake-gone');
-        setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);spawnFlake()},420)
-      }
-    })
-  }
-  setInterval(snowHitsDrift,140);
-  // тёплое арбузно-новогоднее свечение
+  if(footer)footer.appendChild(dr);else b.appendChild(dr);// тёплое арбузно-новогоднее свечение
   var glow=D.createElement('div');glow.id='cozyGlow';b.appendChild(glow);
   // снежный след за курсором
   var trail=D.createElement('div');trail.id='cozyTrail';b.appendChild(trail);
@@ -11827,7 +11810,7 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
 #cozyDrifts .back{fill:#e4f1fa;opacity:.75}
 #cozyDrifts .front{fill:#f6fcff;opacity:.97}
 @keyframes cozySway{to{transform:translateX(-14px)}}
-#nySnow i.flake-gone{animation:none!important;opacity:0!important;transform:scale(.3)!important;transition:opacity .35s ease,transform .35s ease}
+
 #cozyGlow{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(60% 50% at 16% 8%,rgba(182,240,106,.17),transparent 70%),radial-gradient(50% 45% at 86% 16%,rgba(255,106,128,.13),transparent 70%),radial-gradient(60% 45% at 50% 100%,rgba(255,215,106,.10),transparent 70%);animation:cozyBreathe 10s ease-in-out infinite alternate}
 @keyframes cozyBreathe{to{opacity:.6;transform:scale(1.03)}}
 #cozyTrail{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
