@@ -11710,10 +11710,9 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
   var snow=D.getElementById('nySnow');
   if(!snow){snow=D.createElement('div');snow.id='nySnow';b.appendChild(snow)}
   snow.innerHTML='';
-  var fl=window.innerWidth<700?26:44;
-  for(var i=0;i<fl;i++){
+  function spawnFlake(){
     var f=D.createElement('i');
-    f.textContent=['❄','❅','❆'][i%3];
+    f.textContent=['❄','❅','❆'][Math.floor(Math.random()*3)];
     f.style.left=(Math.random()*100)+'%';
     f.style.fontSize=(8+Math.random()*14)+'px';
     f.style.animationDuration=(10+Math.random()*14)+'s';
@@ -11721,6 +11720,8 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
     f.style.opacity=(.45+Math.random()*.5);
     snow.appendChild(f)
   }
+  var fl=window.innerWidth<700?26:44;
+  for(var i=0;i<fl;i++)spawnFlake();
   // настоящая гирлянда дугами с лампочками
   rm('#nyGarland');
   var gar=D.createElement('div');gar.id='cozyGarland';
@@ -11734,10 +11735,26 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
     gar.appendChild(dot)
   }
   b.appendChild(gar);
-  // сугробы в самом низу
+  // сугробы в самом низу сайта — прямо у контактов
   var dr=D.createElement('div');dr.id='cozyDrifts';
-  dr.innerHTML='<svg viewBox="0 0 1200 80" preserveAspectRatio="none"><path class="back" d="M0,80 L0,60 Q70,42 140,62 Q220,80 300,56 Q380,38 460,62 Q550,80 640,54 Q720,36 810,60 Q900,78 990,55 Q1080,38 1200,60 L1200,80 Z"/><path class="front" d="M0,80 L0,68 Q60,54 120,70 Q190,80 260,64 Q330,50 410,70 Q490,80 560,66 Q640,50 720,70 Q800,80 880,64 Q960,51 1040,70 Q1120,80 1200,66 L1200,80 Z"/></svg>';
-  b.appendChild(dr);
+  dr.innerHTML='<svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path class="deep" d="M0,100 L0,74 Q80,54 150,72 Q230,88 310,64 Q390,46 470,70 Q560,90 640,62 Q720,44 810,70 Q900,88 990,64 Q1080,46 1200,70 L1200,100 Z"/><path class="back" d="M0,100 L0,82 Q70,66 140,84 Q220,98 300,76 Q380,60 460,84 Q550,100 640,74 Q720,58 810,84 Q900,100 990,76 Q1080,60 1200,82 L1200,100 Z"/><path class="front" d="M0,100 L0,90 Q60,78 120,92 Q190,102 260,86 Q330,72 410,92 Q490,102 560,88 Q640,72 720,92 Q800,102 880,86 Q960,73 1040,92 Q1120,102 1200,88 L1200,100 Z"/></svg>';
+  var footer=D.querySelector('.footer');
+  if(footer)footer.appendChild(dr);else b.appendChild(dr);
+  // снежинки пропадают только коснувшись сугроба
+  function snowHitsDrift(){
+    if(!snow||!dr)return;
+    var r=dr.getBoundingClientRect();
+    if(r.top>window.innerHeight+40)return;
+    [].slice.call(snow.children).forEach(function(f){
+      if(f.classList.contains('flake-gone'))return;
+      var fr=f.getBoundingClientRect();
+      if(fr.top>=r.top-6&&fr.top<=r.bottom+40){
+        f.classList.add('flake-gone');
+        setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);spawnFlake()},420)
+      }
+    })
+  }
+  setInterval(snowHitsDrift,140);
   // тёплое арбузно-новогоднее свечение
   var glow=D.createElement('div');glow.id='cozyGlow';b.appendChild(glow);
   // снежный след за курсором
@@ -11765,7 +11782,6 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
     if(raf)return;raf=true;requestAnimationFrame(function(){
       var y=window.pageYOffset||0;
       glow.style.transform='translate3d(0,'+(y*.045)+'px,0)';
-      dr.style.transform='translate3d(0,'+(-y*.012)+'px,0)';
       raf=false
     })
   },{passive:true});
@@ -11807,11 +11823,15 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
 #cozyGarland .bulb[data-c="3"]{--c:#eaf9ff}
 #cozyGarland .bulb[data-c="4"]{--c:#8fd8ff}
 @keyframes cozyBlink{to{opacity:.32;box-shadow:0 0 4px 1px var(--c)}}
-#cozyDrifts{position:fixed;left:0;right:0;bottom:0;height:72px;z-index:4;pointer-events:none;overflow:hidden}
-#cozyDrifts svg{width:100%;height:100%;display:block;animation:cozySway 12s ease-in-out infinite alternate}
-#cozyDrifts .back{fill:#cfe4f2;opacity:.5}
-#cozyDrifts .front{fill:#f3fbff;opacity:.92}
+.footer{position:relative}
+.footer>*{position:relative;z-index:1}
+#cozyDrifts{position:absolute;left:0;right:0;bottom:0;height:96px;z-index:0;pointer-events:none;overflow:hidden}
+#cozyDrifts svg{width:100%;height:100%;display:block;animation:cozySway 12s ease-in-out infinite alternate;filter:drop-shadow(0 -3px 8px rgba(120,170,200,.25))}
+#cozyDrifts .deep{fill:#bcd7e8;opacity:.45}
+#cozyDrifts .back{fill:#e4f1fa;opacity:.75}
+#cozyDrifts .front{fill:#f6fcff;opacity:.97}
 @keyframes cozySway{to{transform:translateX(-14px)}}
+#nySnow i.flake-gone{animation:none!important;opacity:0!important;transform:scale(.3)!important;transition:opacity .35s ease,transform .35s ease}
 #cozyGlow{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(60% 50% at 16% 8%,rgba(182,240,106,.17),transparent 70%),radial-gradient(50% 45% at 86% 16%,rgba(255,106,128,.13),transparent 70%),radial-gradient(60% 45% at 50% 100%,rgba(255,215,106,.10),transparent 70%);animation:cozyBreathe 10s ease-in-out infinite alternate}
 @keyframes cozyBreathe{to{opacity:.6;transform:scale(1.03)}}
 #cozyTrail{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
@@ -11825,6 +11845,6 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
 button,.btn,.chip,.auth-btn{transition:transform .16s ease,filter .2s ease,box-shadow .25s ease}
 button:active,.btn:active,.chip:active{transform:scale(.97)}
 .hero__title{text-shadow:0 0 30px rgba(182,240,106,.25)}
-@media(max-width:700px){#cozyDrifts{height:52px}#cozyGarland{height:32px}#cozyTrail{display:none}}
+@media(max-width:700px){#cozyDrifts{height:68px}#cozyGarland{height:32px}#cozyTrail{display:none}}
 </style></body>
 </html>
