@@ -2397,7 +2397,7 @@ body.light .upg-feed__who { color: #0d2b19; }
         <span class="music__name" id="musicTrack">Арбузный шансон</span>
         <button class="music__nav" id="musicNext" type="button" aria-label="Следующий трек">⏭</button>
       </div>
-      <p class="music__note" id="musicNote">15 треков: пчёлки, Новый год и арбузный вайб. По умолчанию выключено.</p>
+      <p class="music__note" id="musicNote">10 треков: только Новый год и пчёлы. По умолчанию выключено.</p>
       <div class="music__row">
         <button class="music__play" id="musicPlay" type="button">▶ Включить</button>
         <span class="music__vol" id="musicVolOut">45%</span>
@@ -5582,10 +5582,10 @@ var MUSIC = {
   audio: null
 };
 
-/* 5 оригинальных треков «в стиле» — без чужих прав */
+/* новогодние треки и пчёлы */
 var TRACKS = [
-  { name: "Кто пчёлок уважает", artist: "Stimulvibe", src: "https://archive.org/download/stimulvibe-www.lightaudio.ru/stimulvibe%20%E2%80%94%20%D0%9A%D1%82%D0%BE%20%D0%BF%D1%87%D0%B5%D0%BB%D0%BE%D0%BA%20%D1%83%D0%B2%D0%B0%D0%B6%D0%B0%D0%B5%D1%82%20(www.lightaudio.ru).mp3" },
   { name: "Тихая ночь", artist: "Silent Night", src: "https://archive.org/download/SilentNight_330/SilentNightStarr6.mp3" },
+  { name: "Кто пчёлок уважает", artist: "Stimulvibe", src: "https://archive.org/download/stimulvibe-www.lightaudio.ru/stimulvibe%20%E2%80%94%20%D0%9A%D1%82%D0%BE%20%D0%BF%D1%87%D0%B5%D0%BB%D0%BE%D0%BA%20%D1%83%D0%B2%D0%B0%D0%B6%D0%B0%D0%B5%D1%82%20(www.lightaudio.ru).mp3" },
   { name: "Jingle Bells Lullaby", artist: "Nargo", src: "https://archive.org/download/jamendo-589199/01-2221829-Nargo-Jingle%20Bells%20Lullaby%20_ver%203_.mp3" },
   { name: "Jingle Bells", artist: "GarnaVutka", src: "https://archive.org/download/jamendo-391797/01-1804721-GarnaVutka-Jingle%20Bells.mp3" },
   { name: "Christmas Ukulele", artist: "Aleksandr Vladimirov", src: "https://archive.org/download/jamendo-480939/01-1936363-Aleksandr%20Vladimirov-Christmas%20Ukulele.mp3" },
@@ -5593,12 +5593,7 @@ var TRACKS = [
   { name: "For Christmas", artist: "Nargo", src: "https://archive.org/download/jamendo-357093/01-1702535-Nargo-For%20Christmas.mp3" },
   { name: "Happy Holiday Christmas", artist: "Bulbasound", src: "https://archive.org/download/jamendo-295686/01-1428799-Bulbasound-Happy%20Holiday%20Christmas.mp3" },
   { name: "Magical Christmas", artist: "AudioSphere", src: "https://archive.org/download/jamendo-411001/01-1388261-AudioSphere-Magical%20Christmas%20_Underscore_.mp3" },
-  { name: "Christmas Pastorale", artist: "Dee Yan-Key", src: "https://archive.org/download/jamendo-358876/01-1294732-Dee%20Yan-Key-Christmas%20Pastorale%20for%20Organ.mp3" },
-  { name: "dfo", artist: "Коста Т", src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/_/V/__-_10_-_dfo.mp3" },
-  { name: "Etidorhpa", artist: "Corwin Trails", src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/sic/Etidorhpa.mp3" },
-  { name: "Spring Morning", artist: "Maarten Schellekens", src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/BYm0iT7cKD1BdzNfIK5x7P4jrzrTsq6G914MILxd.mp3" },
-  { name: "Modified Atmosphere", artist: "Inicolabug", src: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/Section_27/Inicolabug/Element_115/Inicolabug_-_01_-_Modified_Atmosphere.mp3" },
-  { name: "Bravo", artist: "Der Golem", src: "https://archive.org/download/roman-sidorov-discography/Der%20Golem%2F1999%20-%20Zmet%2F04%20-%20Bravo.mp3" }
+  { name: "Christmas Pastorale", artist: "Dee Yan-Key", src: "https://archive.org/download/jamendo-358876/01-1294732-Dee%20Yan-Key-Christmas%20Pastorale%20for%20Organ.mp3" }
 ];
 (function musicPrefs() {
   var v = read("prz_music_vol", 45);
@@ -6104,7 +6099,7 @@ function updateMusicUI() {
   if (note) {
     note.textContent = MUSIC.on
       ? "Играет «" + tr.name + "». Громкость — ползунком ниже."
-      : "15 треков: пчёлки, Новый год и арбузный вайб. По умолчанию выключено.";
+      : "10 треков: только Новый год и пчёлы. По умолчанию выключено.";
   }
   if (volOut) volOut.textContent = MUSIC.vol + "%";
   if (vol) vol.value = MUSIC.vol;
