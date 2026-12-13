@@ -11675,6 +11675,8 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
   function rm(s){var e=D.querySelector(s);if(e&&e.parentNode)e.parentNode.removeChild(e)}
   // онлайн-плашка больше не появляется
   rm('#arbOnBox');
+  var nc=D.getElementById('nyCount');
+  if(nc){var hdr=D.querySelector('.header'),cart=D.getElementById('cartOpen');if(hdr&&cart)hdr.insertBefore(nc,cart);else if(hdr)hdr.appendChild(nc)}
   if(typeof arbOnlineTick==='function')window.arbOnlineTick=function(){};
   if(typeof arbOnlineToggle==='function')window.arbOnlineToggle=function(){};
   // дашборд убран, горячая D не открывает его
@@ -11824,6 +11826,8 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
 button,.btn,.chip,.auth-btn{transition:transform .16s ease,filter .2s ease,box-shadow .25s ease}
 button:active,.btn:active,.chip:active{transform:scale(.97)}
 .hero__title{text-shadow:0 0 30px rgba(182,240,106,.25)}
+#nyCount{position:static!important;top:auto!important;right:auto!important;z-index:auto!important;white-space:nowrap;margin-left:2px}
+@media(max-width:700px){#nyCount{font-size:10px;padding:5px 9px}}
 @media(max-width:700px){#cozyDrifts{height:68px}#cozyGarland{height:32px}#cozyTrail{display:none}}
 </style></body>
 </html>
