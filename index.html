@@ -11754,7 +11754,7 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
     },{passive:true})
   }
   // плавное проявление секций
-  if('IntersectionObserver' in D){
+  if(typeof IntersectionObserver!=='undefined'){
     var secs=[].slice.call(D.querySelectorAll('section.section'));
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
     secs.forEach(function(s){if(s.classList.contains('hero'))return;s.classList.add('cozy-reveal');io.observe(s)})
