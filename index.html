@@ -11740,10 +11740,11 @@ D.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName||''
     if(!snow||!dr)return;
     var r=dr.getBoundingClientRect();
     if(r.top>window.innerHeight+40)return;
+    var surface=r.top+r.height*.5;
     [].slice.call(snow.children).forEach(function(f){
       if(f.classList.contains('flake-gone'))return;
       var fr=f.getBoundingClientRect();
-      if(fr.top>=r.top-6&&fr.top<=r.bottom+40){
+      if(fr.bottom>=surface&&fr.top<=r.bottom+20){
         f.classList.add('flake-gone');
         setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);spawnFlake()},420)
       }
