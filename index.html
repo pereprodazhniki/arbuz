@@ -3152,7 +3152,7 @@ body.light .upg-feed__who { color: #0d2b19; }
       </div>
 
       <div class="upg-feed">
-        <div class="upg-feed__head"><b>Живая лента</b><span>демо-лента · без связи — только на этом устройстве</span></div>
+        <div class="upg-feed__head"><b>Живая лента</b><span id="upgFeedNote">общая лента · подключаемся…</span></div>
         <div class="upg-feed__list" id="upgFeed"></div>
       </div>
     </div>
@@ -3576,7 +3576,7 @@ function toast(text) {
    PBKDF2-хэш и контрольный код для переноса на другое устройство. */
 var AUTH_KEY = "prz_auth_accounts_v1";
 var AUTH_SESSION_KEY = "prz_auth_session_v1";
-var AUTH_MAX_ACCOUNTS = 2;
+var AUTH_MAX_ACCOUNTS = 5;
 var AUTH = { accounts: [], sessionId: "", failCount: 0, failUntil: 0, required: false, manualOpen: false };
 
 function authLimitText() {
@@ -4711,7 +4711,7 @@ function buyersHandleEvent(ev, src) {
   if (!ev || ev.event !== "message" || !ev.message) return false;
   var p = buyersParse(ev.message);
   if (!p) return false;
-  var key = "live|" + src + "|" + (ev.id || (p.orderNo || (p.name.toLowerCase() + "|" + p.count + "|" + p.ts)));
+  var key = "live|" + p.name.toLowerCase() + "|" + p.count + "|" + p.ts + "|" + (p.orderNo || "");
   return buyersApply(p.name, p.count, key);
 }
 
@@ -7321,8 +7321,8 @@ function lbLoad() {
     var ok = res[0] || res[1];
     var time = new Date();
     lbNote(ok
-      ? "демо-лента · " + ("0" + time.getHours()).slice(-2) + ":" + ("0" + time.getMinutes()).slice(-2)
-      : "демо-лента · нет связи, только локально");
+      ? "топ общий · обновлено в " + ("0" + time.getHours()).slice(-2) + ":" + ("0" + time.getMinutes()).slice(-2)
+      : "нет связи · видны только твои результаты");
   });
 }
 
@@ -10248,8 +10248,10 @@ function upgFeedFetchLive() {
   });
   return Promise.all(jobs).then(function (res) {
     var changed = false;
+    var anyOk = false;
     for (var j = 0; j < res.length; j++) {
       if (!res[j].ok) continue;
+      anyOk = true;
       var lines = res[j].text.split("\n");
       for (var i = 0; i < lines.length; i++) {
         if (!lines[i]) continue;
@@ -10258,10 +10260,9 @@ function upgFeedFetchLive() {
       }
     }
     if (changed) upgRenderFeed();
-    return changed;
+    return anyOk;
   });
 }
-
 function upgFeedStreamStart() {
   if (typeof fetch !== "function" || typeof AbortController === "undefined") return;
   if (UPG_FEED.streamAbort) return;
@@ -10313,11 +10314,20 @@ function upgFeedRestoreLocal() {
   }
 }
 
+function upgFeedNote(ok) {
+  var el = document.getElementById("upgFeedNote");
+  if (!el) return;
+  var d = new Date();
+  el.textContent = ok
+    ? ("общая лента · обновлено в " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2))
+    : "нет связи · лента обновится позже";
+}
+
 function upgFeedInit() {
   upgFeedRestoreLocal();
   upgRenderFeed();
   try {
-    upgFeedFetchLive().then(function () { UPG_FEED.loaded = true; upgRenderFeed(); }).catch(function () { UPG_FEED.loaded = true; upgRenderFeed(); });
+    upgFeedFetchLive().then(function (ok) { UPG_FEED.loaded = true; upgFeedNote(!!ok); upgRenderFeed(); }).catch(function () { UPG_FEED.loaded = true; upgFeedNote(false); upgRenderFeed(); });
   } catch (e) { UPG_FEED.loaded = true; upgRenderFeed(); }
   try { upgFeedStreamStart(); } catch (e) {}
 }
@@ -12590,7 +12600,7 @@ input:focus,select:focus,textarea:focus{
     var seedCache = MODELS.map(function (_, i) { return seedPositions(i); });
 
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var cur = 0, angle = 0.7, vel = 0, dragging = false, lastX = 0;
+    var cur = 0, angle = 0.7, vel = 0, dragging = false, lastX = 0, tilt = 0, lastY = 0;
     var xrayT = 0, xrayTarget = 0, pop = 1, visible = false;
     var CW = 0, CH = 0;
 
@@ -12624,7 +12634,7 @@ input:focus,select:focus,textarea:focus{
       ctx.clearRect(0, 0, W, H);
       var cx = W / 2, cy = H * 0.54;
       var baseR = Math.min(W, H) * 0.40 * m.scale * (0.88 + 0.12 * pop);
-      var rx = baseR, ry = baseR * 0.8;
+      var rx = baseR, ry = baseR * 0.8 * (0.76 + 0.24 * Math.cos(tilt));
 
       // подложка-свечение за арбузом
       var glowA = m.extra === "gold" ? 0.26 : 0.16;
@@ -12668,7 +12678,7 @@ input:focus,select:focus,textarea:focus{
         var sx = Math.sin(ph) * rx * 1.05;
         var front = Math.cos(ph);
         var w2 = rx * 0.085 * (0.45 + 0.55 * Math.abs(front));
-        var bend = Math.sin(ph) * rx * 0.10;
+        var bend = Math.sin(ph) * rx * 0.10 + tilt * rx * 0.14;
         ctx.globalAlpha = sAlpha * (0.3 + 0.7 * Math.max(0, front));
         ctx.beginPath();
         ctx.moveTo(cx + sx - w2, cy - ry - 6);
@@ -12784,7 +12794,7 @@ input:focus,select:focus,textarea:focus{
       ctx.lineWidth = Math.max(3, rx * 0.035);
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(cx + Math.sin(angle) * rx * 0.06, cy - ry + 2);
+      ctx.moveTo(cx + Math.sin(angle) * rx * 0.06 + tilt * rx * 0.22, cy - ry + 2);
       ctx.quadraticCurveTo(cx + rx * 0.06, cy - ry - rx * 0.16, cx + rx * 0.16, cy - ry - rx * 0.20);
       ctx.stroke();
       ctx.restore();
@@ -12877,14 +12887,18 @@ input:focus,select:focus,textarea:focus{
     canvas.addEventListener("pointerdown", function (e) {
       dragging = true;
       lastX = e.clientX;
+      lastY = e.clientY;
       vel = 0;
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     });
     canvas.addEventListener("pointermove", function (e) {
       if (!dragging) return;
       var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
       lastX = e.clientX;
+      lastY = e.clientY;
       angle += dx * 0.011;
+      tilt = Math.max(-0.65, Math.min(0.65, tilt + dy * 0.004));
       vel = dx * 0.011;
     });
     function endDrag() { dragging = false; }
@@ -12957,5 +12971,8 @@ input:focus,select:focus,textarea:focus{
 })();
 
 </script>
+<style id="vibe-fix-scroll">
+#melon3dCanvas{touch-action:pan-y;}
+</style>
 </body>
 </html>
