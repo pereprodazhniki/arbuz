@@ -1,0 +1,9 @@
+name = "prz-auth"
+main = "worker-auth.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pereprodazhiki-apply"
+database_id = "2f054ce4-cac7-4ef4-89d0-b2e5706848d2"
