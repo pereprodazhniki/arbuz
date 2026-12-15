@@ -1,6 +1,113 @@
 ﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
+<style id="vibe-loader-css">
+/* ===== Экран загрузки в стиле Brawl Stars: хвоя + золото + клюква + лайм ===== */
+#vibeLoader{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgba(255,171,92,.18), transparent 60%),
+    radial-gradient(820px 440px at 88% 4%, rgba(255,90,102,.14), transparent 62%),
+    radial-gradient(1000px 540px at 50% 112%, rgba(54,217,108,.14), transparent 64%),
+    linear-gradient(180deg,#07271a 0%,#04170f 48%,#020b06 100%);
+  color:#effff4;
+  transition:opacity .45s ease;
+}
+#vibeLoader.done{opacity:0;pointer-events:none;}
+.vl__snow{
+  position:absolute;inset:0;opacity:.55;pointer-events:none;
+  background-image:
+    radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.6px),
+    radial-gradient(rgba(220,245,255,.38) 1px, transparent 1.6px);
+  background-size:90px 90px,140px 140px;
+  animation:vlDrift 5s linear infinite;
+}
+@keyframes vlDrift{to{background-position:0 90px,0 140px;}}
+.vl__star{
+  position:absolute;color:#ffe9a8;pointer-events:none;z-index:1;
+  animation:vlTwinkle 1.6s ease-in-out infinite;
+}
+@keyframes vlTwinkle{
+  0%,100%{opacity:.15;transform:scale(.7) rotate(0deg);}
+  50%{opacity:1;transform:scale(1.15) rotate(20deg);}
+}
+.vl__inner{
+  position:relative;z-index:2;text-align:center;
+  padding:24px 20px;max-width:540px;width:92%;
+}
+.vl__melon{
+  position:relative;display:inline-block;
+  font-size:92px;line-height:1.1;margin-bottom:2px;
+  animation:vlSquash 1s ease-in-out infinite;
+  filter:drop-shadow(0 14px 30px rgba(255,171,92,.25)) drop-shadow(0 10px 26px rgba(0,0,0,.35));
+}
+.vl__hat{
+  position:absolute;top:-26px;right:-24px;font-size:52px;
+  transform:rotate(14deg);
+  animation:vlHat 1s ease-in-out infinite;
+}
+@keyframes vlSquash{
+  0%,100%{transform:scale(1,1) translateY(0);}
+  30%{transform:scale(1.09,.89) translateY(3px);}
+  55%{transform:scale(.93,1.11) translateY(-12px);}
+}
+@keyframes vlHat{
+  0%,100%{transform:rotate(14deg) translateY(0);}
+  55%{transform:rotate(20deg) translateY(-7px);}
+}
+.vl__logo{
+  font-weight:900;text-transform:uppercase;letter-spacing:1.5px;
+  font-size:clamp(28px,6.5vw,46px);line-height:1.02;
+  background:linear-gradient(92deg,#fff2cf 0%,#ffd76a 45%,#c9f16b 105%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(255,171,92,.22));
+}
+.vl__season{
+  margin-top:8px;color:#9dc4ab;font-size:12px;font-weight:800;letter-spacing:3px;
+}
+.vl__bar{
+  margin:28px auto 10px;height:24px;border-radius:999px;position:relative;overflow:hidden;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,215,106,.4);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.45),0 0 22px rgba(255,183,92,.12);
+}
+#vibeLoadFill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#36d96c,#c9f16b 55%,#ffd76a);
+  box-shadow:0 0 18px rgba(201,241,107,.45);
+  position:relative;
+  transition:width .18s linear;
+}
+#vibeLoadFill::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.24) 0 10px,transparent 10px 20px);
+  animation:vlStripes .7s linear infinite;
+}
+@keyframes vlStripes{to{background-position:28px 0;}}
+.vl__row{
+  display:flex;justify-content:space-between;gap:16px;
+  color:#ffe9b0;font-weight:800;font-size:14.5px;
+  text-shadow:0 0 12px rgba(255,183,92,.35);
+}
+#vibeLoadPct{color:#c9f16b;min-width:52px;text-align:right;}
+.vl__tip{
+  margin-top:26px;border-radius:18px;padding:15px 18px;
+  background:rgba(10,38,24,.78);
+  border:1px solid rgba(255,215,106,.32);
+  box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 1px rgba(255,215,106,.07);
+  color:#effff4;font-size:15.5px;line-height:1.45;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.vl__tip.fading{opacity:0;transform:translateY(5px);}
+.vl__tip-label{color:#ffd76a;font-weight:900;letter-spacing:1.5px;margin-right:8px;}
+@media (prefers-reduced-motion: reduce){
+  .vl__melon,.vl__hat,.vl__snow,.vl__star,#vibeLoadFill::after{animation:none!important;}
+}
+
+</style>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pereprodazhniki — арбузы оптом и в розницу</title>
@@ -2371,6 +2478,25 @@ body.light .upg-feed__who { color: #0d2b19; }
 #arbAdminList{max-height:50vh;overflow:auto}#arbAdminModal .adrow{background:rgba(16,42,26,.9);border:1px solid rgba(47,211,95,.3);border-radius:16px;padding:10px 12px;margin-bottom:8px;font-size:13px;color:#effff4}#arbAdminModal .adrow b{color:#b6f06a}</style>
 </head>
 <body>
+<div id="vibeLoader" role="status" aria-label="Загружаем арбузы">
+  <div class="vl__snow"></div>
+  <span class="vl__star" style="left:8%;top:16%;font-size:22px;">✦</span>
+  <span class="vl__star" style="left:86%;top:22%;font-size:18px;animation-delay:.5s;">✦</span>
+  <span class="vl__star" style="left:14%;top:74%;font-size:16px;animation-delay:.9s;">✦</span>
+  <span class="vl__star" style="left:80%;top:80%;font-size:24px;animation-delay:.3s;">❄</span>
+  <span class="vl__star" style="left:50%;top:8%;font-size:15px;animation-delay:1.2s;">✦</span>
+  <div class="vl__inner">
+    <div class="vl__melon"><span>🍉</span><span class="vl__hat">🎅</span></div>
+    <div class="vl__logo">Pereprodazhniki</div>
+    <div class="vl__season">❄ СЕЗОН 2026 • ЗИМНЯЯ ВЫДАЧА ❄</div>
+    <div class="vl__bar"><div id="vibeLoadFill"></div></div>
+    <div class="vl__row"><span id="vibeLoadStatus">Натягиваем шапку на арбуз…</span><span id="vibeLoadPct">0%</span></div>
+    <div class="vl__tip" id="vibeLoadTip"><span class="vl__tip-label">💡 СОВЕТ</span><span id="vibeLoadTipText">Депни арбуз в апгрейдер — вдруг повезёт!</span></div>
+  </div>
+</div>
+<noscript><style>#vibeLoader{display:none!important}</style></noscript>
+
+
 
 <div class="marquee"><div class="mq-track" id="mqTrack"></div></div>
 
@@ -12094,6 +12220,125 @@ input:focus,select:focus,textarea:focus{
     resize();
     raf = requestAnimationFrame(frame);
   } catch (e) { /* декор не критичен */ }
+})();
+
+</script>
+<script>
+/* Экран загрузки Brawl-Stars стиль: прогресс, статусы и вращающиеся советы */
+(function () {
+  var root = document.getElementById("vibeLoader");
+  if (!root) return;
+  function hideNow() {
+    try { root.style.display = "none"; } catch (e) {}
+  }
+  try {
+    var fill = document.getElementById("vibeLoadFill");
+    var pct = document.getElementById("vibeLoadPct");
+    var statusEl = document.getElementById("vibeLoadStatus");
+    var tipBox = document.getElementById("vibeLoadTip");
+    var tipText = document.getElementById("vibeLoadTipText");
+    if (!fill || !pct || !statusEl || !tipText) { hideNow(); return; }
+
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var statuses = [
+      "Натягиваем шапку на арбуз…",
+      "Спрашиваем бабушку про скидку…",
+      "Полируем косточки до блеска…",
+      "Считаем наценку. Руками. Медленно…",
+      "Санта уже встал в очередь за арбузом…",
+      "Почти готово. Последний арбуз уже катится…"
+    ];
+    var tips = [
+      "Депни арбуз в апгрейдер — вдруг повезёт!",
+      "Стучать по арбузу — не барабан, но бабушка всё равно услышит.",
+      "Свиной арбуз честно помечен «не халяль». Мы не врём ради продаж.",
+      "Если арбуз катится к тебе — это не баг, это бесплатная доставка.",
+      "Кейсы сами себя не откроют. Почти. Кнопка «Крутить» рядом.",
+      "Факт: каждый десятый арбуз смотрит на тебя осуждающе.",
+      "Про-совет: кнопка «Сказать шутку» никогда не ломается. Проверено.",
+      "Не открывай кейс, если бабушка рядом. Она захочет половину.",
+      "Косточки в арбузе — не брак, а фирменная наценка.",
+      "Загружаем мемы. Арбузы тяжёлые, поэтому грузимся дольше."
+    ];
+
+    var progress = 0, loaded = false, finished = false, lastTip = -1;
+    var started = Date.now();
+    var tickTimer = null, statusTimer = null, tipTimer = null;
+
+    function render(p) {
+      var v = Math.floor(p);
+      fill.style.width = v + "%";
+      pct.textContent = v + "%";
+      var idx = p < 20 ? 0 : p < 40 ? 1 : p < 60 ? 2 : p < 78 ? 3 : p < 92 ? 4 : 5;
+      statusEl.textContent = statuses[idx];
+    }
+    function nextTip() {
+      var n;
+      do { n = Math.floor(Math.random() * tips.length); } while (n === lastTip);
+      lastTip = n;
+      return tips[n];
+    }
+    function finish() {
+      if (finished) return;
+      finished = true;
+      render(100);
+      if (tickTimer) clearInterval(tickTimer);
+      if (statusTimer) clearInterval(statusTimer);
+      if (tipTimer) clearInterval(tipTimer);
+      setTimeout(function () {
+        root.classList.add("done");
+        setTimeout(hideNow, 520);
+      }, 220);
+    }
+    function tryFinish() {
+      if (finished) return;
+      if (loaded && progress >= 100) finish();
+    }
+
+    root.addEventListener("click", function () {
+      if (Date.now() - started > 700) finish();
+    });
+
+    if (document.readyState === "complete") loaded = true;
+    window.addEventListener("load", function () {
+      loaded = true;
+      tryFinish();
+    });
+
+    if (reduced) {
+      render(100);
+      setTimeout(finish, 80);
+      return;
+    }
+
+    tipTimer = setInterval(function () {
+      if (finished || !tipBox) return;
+      tipBox.classList.add("fading");
+      setTimeout(function () {
+        tipText.textContent = nextTip();
+        tipBox.classList.remove("fading");
+      }, 260);
+    }, 2600);
+
+    tickTimer = setInterval(function () {
+      if (finished) return;
+      var cap = loaded ? 100 : 95;
+      progress += (cap - progress) * 0.07 + Math.random() * 2.4 + 0.8;
+      if (progress > cap) progress = cap;
+      render(progress);
+      if (progress >= 100 && loaded && Date.now() - started > 900) finish();
+    }, 90);
+
+    setTimeout(function () {
+      loaded = true;
+      progress = 100;
+      render(100);
+      finish();
+    }, 3500);
+  } catch (e) {
+    hideNow();
+  }
+  setTimeout(hideNow, 6000);
 })();
 
 </script>
