@@ -3158,6 +3158,40 @@ body.light .upg-feed__who { color: #0d2b19; }
     </div>
   </section>
 
+<section class="section m3d" id="melon3d">
+  <div class="m3d__wrap">
+    <div class="m3d__head">
+      <span class="m3d__badge">🍉 3D · РЕНТГЕН · ПРЕМИУМ</span>
+      <h2 class="section__title m3d__title">Осмотри арбуз в 3D</h2>
+      <p class="m3d__sub">Крути арбуз мышкой или пальцем, включай рентген и считай косточки. У каждого сорта — своя модель, свой вес и своя честность про косточки.</p>
+    </div>
+    <div class="m3d__stage">
+      <canvas id="melon3dCanvas" role="img" aria-label="3D-модель арбуза: перетаскивай, чтобы крутить"></canvas>
+      <div class="m3d__hint">⟲ Тяни, чтобы крутить</div>
+      <div class="m3d__seeds-badge" id="melon3dSeedsBadge" hidden></div>
+    </div>
+    <div class="m3d__controls">
+      <div class="m3d__models" id="melon3dModels" aria-label="Модели арбузов"></div>
+      <button type="button" class="m3d__xray" id="melon3dXray" aria-pressed="false">☢ Рентген: выкл</button>
+    </div>
+    <div class="m3d__stats">
+      <div>
+        <div class="m3d__name-row"><span class="m3d__name" id="m3dName">Кислый арбуз</span><span class="m3d__halal" id="m3dBadge">ХАЛЯЛЬ</span></div>
+        <div class="m3d__price" id="m3dPrice">229 ₽</div>
+        <p class="m3d__feature" id="m3dFeature"></p>
+        <a class="m3d__cta" href="#catalog">Смотреть в каталоге ↑</a>
+      </div>
+      <div>
+        <div class="m3d__row"><span>Вес</span><b id="m3dWeight">4 кг</b></div>
+        <div class="m3d__row"><span>Косточек внутри</span><b id="m3dSeeds">~47</b></div>
+        <div class="m3d__row"><span>Редкость</span><b id="m3dStars">★★★☆☆</b></div>
+        <div class="m3d__row" style="border-bottom:0;padding-bottom:6px"><span>Сладость</span><b id="m3dSweetVal">35%</b></div>
+        <div class="m3d__bar"><div class="m3d__barFill" id="m3dSweetFill" style="width:35%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -12390,5 +12424,538 @@ input:focus,select:focus,textarea:focus{
 /* Одна стрелка «наверх»: дубль #toTopV прячем, оставляем родную #toTopBtn */
 #toTopV{display:none!important;}
 </style>
+<style id="vibe-melon3d">
+/* ===== 3D-осмотр арбуза с рентгеном: премиум-панель в палитре сайта ===== */
+.m3d__wrap{
+  position:relative;overflow:hidden;
+  max-width:1060px;margin:0 auto;
+  border-radius:36px;padding:clamp(20px,4vw,38px);
+  background:linear-gradient(165deg,rgba(22,53,31,.88),rgba(9,26,15,.94));
+  border:1px solid rgba(255,215,106,.28);
+  box-shadow:0 24px 70px rgba(0,0,0,.35),0 0 0 1px rgba(255,215,106,.08),0 0 54px rgba(255,171,92,.10);
+}
+.m3d__wrap::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(640px 320px at 15% -10%, rgba(255,171,92,.14), transparent 60%),
+    radial-gradient(560px 300px at 90% 110%, rgba(255,90,102,.10), transparent 62%);
+}
+.m3d__head{position:relative;text-align:center;margin-bottom:20px;}
+.m3d__badge{
+  display:inline-block;padding:7px 16px;border-radius:999px;
+  background:linear-gradient(92deg,#ffd76a,#ffab5e);
+  color:#241503;font-weight:900;font-size:12.5px;letter-spacing:1.6px;
+  box-shadow:0 8px 24px rgba(255,183,92,.30);
+}
+.m3d__title{margin:14px 0 8px;}
+.m3d__sub{color:var(--muted);max-width:62ch;margin:0 auto;font-size:16px;line-height:1.55;}
+.m3d__stage{
+  position:relative;border-radius:28px;overflow:hidden;
+  border:1px solid rgba(255,215,106,.20);
+  background:
+    radial-gradient(560px 320px at 50% 38%, rgba(54,217,108,.20), transparent 65%),
+    radial-gradient(420px 260px at 78% 18%, rgba(255,171,92,.14), transparent 60%),
+    linear-gradient(180deg,rgba(4,20,11,.65),rgba(2,10,6,.88));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.03),inset 0 -30px 60px rgba(0,0,0,.35);
+}
+#melon3dCanvas{display:block;width:100%;height:410px;cursor:grab;touch-action:none;}
+#melon3dCanvas:active{cursor:grabbing;}
+@media (max-width:640px){#melon3dCanvas{height:330px;}}
+.m3d__hint{
+  position:absolute;left:14px;bottom:12px;pointer-events:none;
+  padding:7px 13px;border-radius:999px;font-size:13px;font-weight:800;
+  background:rgba(7,22,13,.82);border:1px solid rgba(255,215,106,.28);color:#ffe9b0;
+  backdrop-filter:blur(8px);
+}
+.m3d__seeds-badge{
+  position:absolute;right:14px;top:14px;pointer-events:none;
+  padding:8px 15px;border-radius:999px;font-size:14px;font-weight:900;
+  background:linear-gradient(120deg,#ffd76a,#ffab5e);color:#241503;
+  box-shadow:0 10px 26px rgba(255,183,92,.35);
+}
+.m3d__controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;position:relative;}
+.m3d__models{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 480px;}
+.m3d__chip{
+  border:1px solid rgba(255,215,106,.25);border-radius:999px;
+  background:rgba(255,255,255,.05);color:var(--text);
+  padding:10px 16px;font-weight:800;font-size:14.5px;cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.m3d__chip:hover{border-color:rgba(255,215,106,.55);transform:translateY(-1px);}
+.m3d__chip.is-active{
+  background:linear-gradient(120deg,#ffd76a,#ffab5e);color:#241503;border-color:transparent;
+  box-shadow:0 10px 26px rgba(255,183,92,.32);
+}
+.m3d__xray{
+  border:1px solid rgba(160,230,255,.45);border-radius:999px;
+  background:rgba(160,230,255,.08);color:#dcf5ff;
+  padding:11px 18px;font-weight:900;font-size:15px;cursor:pointer;
+  transition:all .2s ease;
+}
+.m3d__xray:hover{border-color:rgba(160,230,255,.8);}
+.m3d__xray.is-on{
+  background:linear-gradient(120deg,#ff5a66,#ff8fa3);color:#2b0509;border-color:transparent;
+  box-shadow:0 10px 28px rgba(255,90,102,.40),0 0 22px rgba(160,230,255,.35);
+}
+.m3d__stats{
+  position:relative;margin-top:22px;display:grid;gap:20px;
+  grid-template-columns:1.15fr .85fr;
+}
+@media (max-width:760px){.m3d__stats{grid-template-columns:1fr;}}
+.m3d__name-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.m3d__name{font-size:clamp(24px,4vw,34px);font-weight:900;letter-spacing:-.5px;}
+.m3d__halal{
+  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:1px;
+  background:rgba(54,217,108,.16);border:1px solid rgba(54,217,108,.5);color:#7dffab;
+}
+.m3d__halal.is-bad{
+  background:rgba(255,90,102,.16);border-color:rgba(255,90,102,.6);color:#ff9db0;
+}
+.m3d__price{
+  margin-top:6px;font-size:30px;font-weight:900;
+  background:linear-gradient(92deg,#fff2cf,#ffd76a 55%,#ffab5e);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.m3d__feature{color:var(--muted);line-height:1.55;margin:10px 0 16px;max-width:46ch;}
+.m3d__cta{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  padding:12px 22px;border-radius:999px;font-weight:900;
+  background:linear-gradient(120deg,#ffd76a,#ffab5e);color:#241503;
+  box-shadow:0 12px 30px rgba(255,183,92,.28);transition:transform .18s ease,box-shadow .18s ease;
+}
+.m3d__cta:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(255,183,92,.38);}
+.m3d__row{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);font-weight:700;
+}
+.m3d__row b{color:#ffe9b0;}
+.m3d__bar{height:11px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,215,106,.18);}
+.m3d__barFill{
+  height:100%;width:35%;border-radius:999px;
+  background:linear-gradient(90deg,#36d96c,#c9f16b,#ffd76a);
+  box-shadow:0 0 14px rgba(201,241,107,.45);
+  transition:width .55s cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-reduced-motion: reduce){
+  .m3d__chip,.m3d__cta,.m3d__barFill{transition:none;}
+}
+
+</style>
+<script>
+/* 3D-осмотр арбуза с рентгеном: Canvas 2D, без библиотек, пауза вне экрана */
+(function () {
+  try {
+    var canvas = document.getElementById("melon3dCanvas");
+    var modelsBox = document.getElementById("melon3dModels");
+    var xrayBtn = document.getElementById("melon3dXray");
+    var seedsBadge = document.getElementById("melon3dSeedsBadge");
+    var section = document.getElementById("melon3d");
+    if (!canvas || !modelsBox || !xrayBtn || !section) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var MODELS = [
+      { name: "Кислый арбуз", icon: "🍋", price: "229 ₽", weight: "4 кг", seeds: 47, sweet: 35, stars: "★★★☆☆", halal: true, feature: "Лицо скривится, но вы вернётесь за вторым. Проверено бабушкой.", rind: "#7fb53a", rindDark: "#4c7a1e", stripe: "#2e5b12", flesh: "#ff8f7d", flesh2: "#ff5f4d", seedColor: "#5a3a22", scale: 0.95, extra: "sour" },
+      { name: "Медовый арбузик", icon: "🍯", price: "349 ₽", weight: "5 кг", seeds: 38, sweet: 92, stars: "★★★★☆", halal: true, feature: "Пчёлы одобрили. Бабушка — нет, но и она всё равно попробовала.", rind: "#5da83e", rindDark: "#35701f", stripe: "#1f4d10", flesh: "#ff6b57", flesh2: "#e63e36", seedColor: "#4a2b18", scale: 1.0, extra: "honey" },
+      { name: "Арбуз-гигант", icon: "🦣", price: "899 ₽", weight: "15 кг", seeds: 124, sweet: 78, stars: "★★★★☆", halal: true, feature: "Поднимать вдвоём. Есть вчетвером. Жалеть всем.", rind: "#2f9e4f", rindDark: "#176b32", stripe: "#0d4d20", flesh: "#ff5f57", flesh2: "#e83a3a", seedColor: "#3d2412", scale: 1.22, extra: "giant" },
+      { name: "Без косточек (почти)", icon: "✨", price: "459 ₽", weight: "6 кг", seeds: 3, sweet: 85, stars: "★★★★★", halal: true, feature: "Косточек почти нет. Те, что есть, — подарок от природы.", rind: "#3cb85c", rindDark: "#1e7d3c", stripe: "#125c28", stripeAlpha: 0.13, flesh: "#ff7a63", flesh2: "#f04b3e", seedColor: "#6b4a2a", scale: 1.0, extra: "seedless" },
+      { name: "Золотой арбуз", icon: "🥇", price: "999 ₽", weight: "7 кг", seeds: 66, sweet: 88, stars: "★★★★★", halal: true, feature: "Не из золота. Но блестит уверенностью в цене.", rind: "#d9a441", rindDark: "#9c6d17", stripe: "#7a5208", flesh: "#ff6f52", flesh2: "#e63e2e", seedColor: "#ffcf5c", scale: 1.05, extra: "gold" },
+      { name: "Свиной арбуз", icon: "🐷", price: "180 ₽", weight: "5 кг", seeds: 0, sweet: 60, stars: "★★☆☆☆", halal: false, feature: "Честно помечен «не халяль». Косточек нет — есть хрю.", rind: "#e58aa5", rindDark: "#b45a78", stripe: "#8a3a55", flesh: "#ff9d9d", flesh2: "#ff6b6b", seedColor: "#7a3b4d", scale: 1.0, extra: "pig" }
+    ];
+
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function hexA(hex, a) {
+      var n = parseInt(hex.slice(1), 16);
+      return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+    }
+    function seedPositions(mi) {
+      var m = MODELS[mi];
+      var rnd = mulberry32(1234 + mi * 777);
+      var pts = [];
+      var guard = 0;
+      while (pts.length < m.seeds && guard++ < m.seeds * 40 + 100) {
+        var x = rnd() * 2 - 1, y = rnd() * 2 - 1;
+        if (x * x + y * y > 0.72) continue;
+        pts.push({ x: x, y: y, rot: rnd() * Math.PI, s: 0.8 + rnd() * 0.5 });
+      }
+      return pts;
+    }
+    var seedCache = MODELS.map(function (_, i) { return seedPositions(i); });
+
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cur = 0, angle = 0.7, vel = 0, dragging = false, lastX = 0;
+    var xrayT = 0, xrayTarget = 0, pop = 1, visible = false;
+    var CW = 0, CH = 0;
+
+    function fit() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      CW = canvas.clientWidth || 600;
+      CH = canvas.clientHeight || 400;
+      canvas.width = Math.floor(CW * dpr);
+      canvas.height = Math.floor(CH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function star4(x, y, r, a, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r);
+      ctx.quadraticCurveTo(0, 0, -r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function draw(now) {
+      var m = MODELS[cur];
+      var W = CW, H = CH;
+      ctx.clearRect(0, 0, W, H);
+      var cx = W / 2, cy = H * 0.54;
+      var baseR = Math.min(W, H) * 0.40 * m.scale * (0.88 + 0.12 * pop);
+      var rx = baseR, ry = baseR * 0.8;
+
+      // подложка-свечение за арбузом
+      var glowA = m.extra === "gold" ? 0.26 : 0.16;
+      var glow = ctx.createRadialGradient(cx, cy, rx * 0.2, cx, cy, rx * 2.1);
+      glow.addColorStop(0, "rgba(255,183,92," + (glowA * (1 - xrayT * 0.4)) + ")");
+      glow.addColorStop(0.55, "rgba(54,217,108," + (glowA * 0.55) + ")");
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // тень под арбузом
+      var sh = ctx.createRadialGradient(cx, cy + ry + 14, 4, cx, cy + ry + 14, rx * 1.15);
+      sh.addColorStop(0, "rgba(0,0,0,0.42)");
+      sh.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = sh;
+      ctx.save();
+      ctx.translate(cx, cy + ry + 14);
+      ctx.scale(1, 0.28);
+      ctx.beginPath();
+      ctx.arc(0, 0, rx * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // тело арбуза
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.clip();
+      var bodyG = ctx.createLinearGradient(0, cy - ry, 0, cy + ry);
+      bodyG.addColorStop(0, m.rind);
+      bodyG.addColorStop(0.5, m.rindDark);
+      bodyG.addColorStop(1, m.rind);
+      ctx.fillStyle = bodyG;
+      ctx.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
+
+      // продольные полоски, «едут» при вращении
+      var sAlpha = m.stripeAlpha !== undefined ? m.stripeAlpha : 0.5;
+      ctx.fillStyle = m.stripe;
+      for (var k = 0; k < 8; k++) {
+        var ph = (k * Math.PI) / 4 + angle;
+        var sx = Math.sin(ph) * rx * 1.05;
+        var front = Math.cos(ph);
+        var w2 = rx * 0.085 * (0.45 + 0.55 * Math.abs(front));
+        var bend = Math.sin(ph) * rx * 0.10;
+        ctx.globalAlpha = sAlpha * (0.3 + 0.7 * Math.max(0, front));
+        ctx.beginPath();
+        ctx.moveTo(cx + sx - w2, cy - ry - 6);
+        ctx.quadraticCurveTo(cx + sx - w2 * 1.6 + bend, cy, cx + sx - w2, cy + ry + 6);
+        ctx.lineTo(cx + sx + w2, cy + ry + 6);
+        ctx.quadraticCurveTo(cx + sx + w2 * 1.6 + bend, cy, cx + sx + w2, cy - ry - 6);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // блик и нижняя тень
+      var hi = ctx.createRadialGradient(cx - rx * 0.35, cy - ry * 0.45, 4, cx - rx * 0.35, cy - ry * 0.45, rx * 1.05);
+      hi.addColorStop(0, "rgba(255,255,255,0.30)");
+      hi.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = hi;
+      ctx.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
+      var bot = ctx.createLinearGradient(0, cy + ry * 0.3, 0, cy + ry);
+      bot.addColorStop(0, "rgba(0,0,0,0)");
+      bot.addColorStop(1, "rgba(0,0,0,0.30)");
+      ctx.fillStyle = bot;
+      ctx.fillRect(cx - rx, cy, rx * 2, ry);
+
+      // особые приметы сортов (лицевой стороной)
+      var fv = Math.max(0, Math.min(1, Math.cos(angle) * 1.5)) * (1 - xrayT * 0.75);
+      var fx = cx + Math.sin(angle) * rx * 0.42;
+      if (m.extra === "sour" && fv > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = fv;
+        ctx.strokeStyle = "#23400d";
+        ctx.lineWidth = Math.max(2, rx * 0.022);
+        ctx.lineCap = "round";
+        // зажмуренные глаза
+        [-0.16, 0.16].forEach(function (dx) {
+          ctx.beginPath();
+          ctx.arc(cx + dx * rx + Math.sin(angle) * rx * 0.1, cy - ry * 0.12, rx * 0.07, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+        });
+        // кислый рот «О»
+        ctx.fillStyle = "#7a2b12";
+        ctx.beginPath();
+        ctx.ellipse(cx + Math.sin(angle) * rx * 0.1, cy + ry * 0.30, rx * 0.045, ry * 0.075, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (m.extra === "pig" && fv > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = fv;
+        // уши
+        ctx.fillStyle = "#ffc2d4";
+        [-1, 1].forEach(function (s) {
+          ctx.beginPath();
+          ctx.moveTo(fx + s * rx * 0.30, cy - ry * 0.62);
+          ctx.lineTo(fx + s * rx * 0.46, cy - ry * 0.86);
+          ctx.lineTo(fx + s * rx * 0.16, cy - ry * 0.82);
+          ctx.closePath();
+          ctx.fill();
+        });
+        // пятачок
+        ctx.fillStyle = "#ffc2d4";
+        ctx.strokeStyle = "#c96a8c";
+        ctx.lineWidth = Math.max(2, rx * 0.02);
+        ctx.beginPath();
+        ctx.ellipse(fx, cy + ry * 0.08, rx * 0.21, ry * 0.15, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#8a3a55";
+        [-0.42, 0.42].forEach(function (dx) {
+          ctx.beginPath();
+          ctx.ellipse(fx + dx * rx * 0.21, cy + ry * 0.08, rx * 0.035, ry * 0.05, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      } else if (m.extra === "giant" && fv > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = fv * 0.35;
+        ctx.strokeStyle = "#0d3d1c";
+        ctx.lineWidth = Math.max(1.5, rx * 0.014);
+        ctx.beginPath();
+        ctx.moveTo(cx - rx * 0.45, cy - ry * 0.5);
+        ctx.lineTo(cx - rx * 0.38, cy - ry * 0.22);
+        ctx.lineTo(cx - rx * 0.47, cy + ry * 0.05);
+        ctx.moveTo(cx + rx * 0.30, cy - ry * 0.62);
+        ctx.lineTo(cx + rx * 0.36, cy - ry * 0.34);
+        ctx.lineTo(cx + rx * 0.28, cy - ry * 0.10);
+        ctx.stroke();
+        ctx.restore();
+      } else if (m.extra === "honey") {
+        ctx.save();
+        ctx.globalAlpha = 0.85 * (1 - xrayT * 0.6);
+        ctx.fillStyle = "#ffb35c";
+        ctx.beginPath();
+        ctx.moveTo(cx + rx * 0.34, cy + ry * 0.86);
+        ctx.quadraticCurveTo(cx + rx * 0.44, cy + ry * 0.99, cx + rx * 0.34, cy + ry * 1.02);
+        ctx.quadraticCurveTo(cx + rx * 0.24, cy + ry * 0.99, cx + rx * 0.34, cy + ry * 0.86);
+        ctx.fill();
+        ctx.restore();
+      } else if (m.extra === "gold") {
+        for (var gi = 0; gi < 5; gi++) {
+          var ga = (Math.sin(now * 0.003 + gi * 1.7) + 1) / 2;
+          var gx = cx + [-0.5, -0.15, 0.3, 0.55, 0.05][gi] * rx;
+          var gy = cy + [-0.35, -0.62, -0.25, 0.15, 0.45][gi] * ry;
+          star4(gx, gy, rx * (0.05 + ga * 0.045), ga * 0.9 * (1 - xrayT * 0.5), "#ffe9a8");
+        }
+      } else if (m.extra === "seedless") {
+        var sa = (Math.sin(now * 0.0026) + 1) / 2;
+        star4(cx + rx * 0.42, cy - ry * 0.52, rx * (0.06 + sa * 0.05), (0.3 + sa * 0.7) * (1 - xrayT * 0.5), "#ffffff");
+      }
+      ctx.restore(); // unclip body
+
+      // хвостик
+      ctx.save();
+      ctx.strokeStyle = m.extra === "gold" ? "#8a5a12" : "#5a7a2e";
+      ctx.lineWidth = Math.max(3, rx * 0.035);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.sin(angle) * rx * 0.06, cy - ry + 2);
+      ctx.quadraticCurveTo(cx + rx * 0.06, cy - ry - rx * 0.16, cx + rx * 0.16, cy - ry - rx * 0.20);
+      ctx.stroke();
+      ctx.restore();
+
+      // ===== РЕНТГЕН =====
+      if (xrayT > 0.01) {
+        var frx = rx * 0.8, fry = ry * 0.8;
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.clip();
+        // мякоть
+        var fg = ctx.createRadialGradient(cx, cy, 4, cx, cy, frx);
+        fg.addColorStop(0, hexA(m.flesh, xrayT));
+        fg.addColorStop(1, hexA(m.flesh2, xrayT));
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, frx, fry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // дольки
+        ctx.strokeStyle = "rgba(255,255,255," + (0.35 * xrayT) + ")";
+        ctx.lineWidth = 1.5;
+        for (var sg = 0; sg < 6; sg++) {
+          var sa2 = (sg * Math.PI) / 3 + angle * 0.15;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(sa2) * frx, cy + Math.sin(sa2) * fry);
+          ctx.stroke();
+        }
+        // косточки
+        var pts = seedCache[cur];
+        for (var si = 0; si < pts.length; si++) {
+          var p = pts[si];
+          ctx.save();
+          ctx.translate(cx + p.x * frx, cy + p.y * fry);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = hexA(m.seedColor, xrayT);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 3.1 * p.s, 4.8 * p.s, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255," + (0.5 * xrayT) + ")";
+          ctx.beginPath();
+          ctx.ellipse(-1 * p.s, -1.6 * p.s, 1 * p.s, 1.8 * p.s, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        // скан-полоса
+        var yScan = cy - ry + ((now * 0.045) % (2 * ry + 80));
+        var scan = ctx.createLinearGradient(0, yScan - 26, 0, yScan + 26);
+        scan.addColorStop(0, "rgba(160,230,255,0)");
+        scan.addColorStop(0.5, "rgba(160,230,255," + (0.30 * xrayT) + ")");
+        scan.addColorStop(1, "rgba(160,230,255,0)");
+        ctx.fillStyle = scan;
+        ctx.fillRect(cx - rx, yScan - 26, rx * 2, 52);
+        ctx.restore();
+
+        // стеклянная корка + светящийся ободок
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(170,230,255," + (0.09 * xrayT) + ")";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(190,240,255," + (0.85 * xrayT) + ")";
+        ctx.lineWidth = 2.5;
+        ctx.shadowColor = "rgba(160,230,255,0.9)";
+        ctx.shadowBlur = 18 * xrayT;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    var lastNow = 0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!visible || !CW) return;
+      var dt = lastNow ? Math.min(80, now - lastNow) : 16;
+      lastNow = now;
+      if (!dragging) {
+        if (!reduced) angle += dt * 0.00032;
+        angle += vel * dt * 0.06;
+        vel *= 0.94;
+      }
+      xrayT += (xrayTarget - xrayT) * 0.085;
+      if (Math.abs(xrayTarget - xrayT) < 0.002) xrayT = xrayTarget;
+      pop += (1 - pop) * 0.10;
+      draw(now);
+    }
+
+    // перетаскивание пальцем/мышью
+    canvas.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      lastX = e.clientX;
+      vel = 0;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX;
+      lastX = e.clientX;
+      angle += dx * 0.011;
+      vel = dx * 0.011;
+    });
+    function endDrag() { dragging = false; }
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    function $(id) { return document.getElementById(id); }
+    function setModel(i) {
+      cur = i;
+      pop = 0.78;
+      var m = MODELS[i];
+      $("m3dName").textContent = m.icon + " " + m.name;
+      $("m3dPrice").textContent = m.price;
+      $("m3dWeight").textContent = m.weight;
+      $("m3dSeeds").textContent = m.seeds === 0 ? "0 · внутри хрю 🐷" : "~" + m.seeds;
+      $("m3dStars").textContent = m.stars;
+      $("m3dFeature").textContent = m.feature;
+      $("m3dSweetVal").textContent = m.sweet + "%";
+      $("m3dSweetFill").style.width = m.sweet + "%";
+      var badge = $("m3dBadge");
+      badge.textContent = m.halal ? "ХАЛЯЛЬ" : "НЕ ХАЛЯЛЬ";
+      badge.classList.toggle("is-bad", !m.halal);
+      if (seedsBadge) {
+        seedsBadge.textContent = m.seeds === 0 ? "Косточек: 0 · внутри хрю 🐷" : "Косточек внутри: ~" + m.seeds;
+      }
+      var chips = modelsBox.children;
+      for (var ci = 0; ci < chips.length; ci++) {
+        chips[ci].classList.toggle("is-active", ci === i);
+      }
+    }
+
+    MODELS.forEach(function (m, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "m3d__chip";
+      b.textContent = m.icon + " " + m.name;
+      b.addEventListener("click", function () { setModel(i); });
+      modelsBox.appendChild(b);
+    });
+
+    xrayBtn.addEventListener("click", function () {
+      xrayTarget = xrayTarget > 0.5 ? 0 : 1;
+      xrayBtn.classList.toggle("is-on", xrayTarget === 1);
+      xrayBtn.setAttribute("aria-pressed", xrayTarget === 1 ? "true" : "false");
+      xrayBtn.textContent = xrayTarget === 1 ? "☢ Рентген: вкл" : "☢ Рентген: выкл";
+      if (seedsBadge) seedsBadge.hidden = xrayTarget !== 1;
+    });
+
+    var rto = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(rto);
+      rto = setTimeout(fit, 120);
+    });
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) {
+        visible = en[0].isIntersecting;
+        if (visible) lastNow = 0;
+      }, { rootMargin: "120px 0px" });
+      io.observe(section);
+    } else {
+      visible = true;
+    }
+
+    fit();
+    setModel(0);
+    pop = 1;
+    requestAnimationFrame(frame);
+  } catch (e) { /* 3D-блок не критичен для сайта */ }
+})();
+
+</script>
 </body>
 </html>
