@@ -11831,7 +11831,7 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
 @media(max-width:700px){#nyCount{min-width:0;font-size:11px;padding:7px 11px!important}}
 @media(max-width:700px){#cozyDrifts{height:68px}#cozyGarland{height:32px}#cozyTrail{display:none}}
 </style><style id="vibe-ny-2027">
-/* ===== Новогодний вайб 2027: хвоя + золото + клюква + лёд ===== */
+/* ===== Новогодний вайб 2027 + оптимизация: хвоя + золото + клюква + лёд ===== */
 :root{
   --bg:#03110b;
   --bg-2:#07241a;
@@ -11850,6 +11850,7 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
   --glow:0 0 0 1px rgba(255,215,106,.10),0 24px 70px rgba(47,211,95,.10);
 }
 
+/* PERF: фон статичный (без анимации и без fixed) — главный источник лагов убран */
 body{
   background:
     radial-gradient(900px 480px at 12% -8%, rgba(255,171,92,.16), transparent 60%),
@@ -11860,10 +11861,14 @@ body{
     linear-gradient(180deg,#07271a 0%,#04170f 45%,#020b06 100%);
   background-size:auto,auto,auto,90px 90px,140px 140px,auto;
   background-position:0 0,0 0,0 0,12px 24px,60px 80px,0 0;
-  animation:vibeDrift 70s linear infinite;
+  background-attachment:scroll;
+  animation:none;
 }
-@keyframes vibeDrift{
-  to{background-position:0 0,0 0,0 0,12px 204px,60px 440px,0 0;}
+
+/* PERF: невидимые секции не рисуются браузером, пока не подступят к экрану */
+.section{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 850px;
 }
 
 .hero{
@@ -11933,22 +11938,23 @@ input:focus,select:focus,textarea:focus{
 #nySnow i{
   text-shadow:0 0 8px rgba(220,245,255,.9),0 0 18px rgba(160,220,255,.45);
 }
+/* PERF: треть глиф-снежинок не рисуем */
+#nySnow i:nth-child(3n){display:none;}
 
 #vibeTwinkles{
   position:fixed;inset:0;z-index:3;pointer-events:none;
 }
 
 @media (prefers-reduced-motion: reduce){
-  body{animation:none;}
   #vibeTwinkles{display:none;}
 }
 
 </style>
 <script>
-/* Новогодний вайб: мерцающие звёздочки и мягкий снег (лёгкий canvas) */
+/* Новогодний вайб + PERF: лёгкий снег (30 fps), пауза анимаций вне экрана */
 (function () {
   try {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -11957,6 +11963,47 @@ input:focus,select:focus,textarea:focus{
     }
     meta.setAttribute("content", "#04170f");
 
+    /* --- Пауза анимаций вне экрана (главная экономия CPU/GPU) --- */
+    if (!reduced && document.getAnimations && "IntersectionObserver" in window) {
+      var seen = new Map();
+      var byEl = new Map();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var arr = byEl.get(en.target) || [];
+          arr.forEach(function (a) {
+            try {
+              if (en.isIntersecting) { if (a.playState !== "finished") a.play(); }
+              else if (a.playState === "running") a.pause();
+            } catch (e) {}
+          });
+        });
+      }, { rootMargin: "160px 0px", threshold: 0 });
+      var collect = function () {
+        var list = [];
+        try { list = document.getAnimations(); } catch (e) { return; }
+        list.forEach(function (a) {
+          if (seen.has(a)) return;
+          var t = a.target || (a.effect && a.effect.target);
+          if (!t || t.nodeType !== 1) return;
+          seen.set(a, t);
+          if (!byEl.has(t)) byEl.set(t, []);
+          byEl.get(t).push(a);
+          try { io.observe(t); } catch (e) {}
+        });
+      };
+      collect();
+      setTimeout(collect, 600);
+      setInterval(collect, 2000);
+      var scrollT = 0;
+      window.addEventListener("scroll", function () {
+        if (scrollT) return;
+        scrollT = setTimeout(function () { scrollT = 0; collect(); }, 400);
+      }, { passive: true });
+    }
+
+    if (reduced) return;
+
+    /* --- Лёгкий снег-звёздочки на canvas: DPR 1, ~30 fps, мало частиц --- */
     var c = document.createElement("canvas");
     c.id = "vibeTwinkles";
     c.setAttribute("aria-hidden", "true");
@@ -11964,13 +12011,12 @@ input:focus,select:focus,textarea:focus{
     var ctx = c.getContext("2d");
     if (!ctx) return;
 
-    var W = 0, H = 0, flakes = [], stars = [], dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var W = 0, H = 0, flakes = [], stars = [];
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
-      c.width = Math.floor(W * dpr); c.height = Math.floor(H * dpr);
+      c.width = W; c.height = H;
       c.style.width = W + "px"; c.style.height = H + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var base = Math.min(110, Math.max(35, Math.floor((W * H) / 22000)));
+      var base = Math.min(70, Math.max(30, Math.floor((W * H) / 26000)));
       flakes = [];
       for (var i = 0; i < base; i++) {
         flakes.push({
@@ -11982,7 +12028,7 @@ input:focus,select:focus,textarea:focus{
         });
       }
       stars = [];
-      for (var j = 0; j < 22; j++) {
+      for (var j = 0; j < 14; j++) {
         stars.push({
           x: Math.random() * W, y: Math.random() * H * 0.7,
           phase: Math.random() * Math.PI * 2,
@@ -12005,10 +12051,12 @@ input:focus,select:focus,textarea:focus{
       ctx.fill();
       ctx.restore();
     }
-    var running = true, raf = 0, last = performance.now();
+    var running = true, raf = 0, last = performance.now(), lastDraw = 0;
     function frame(now) {
       if (!running) return;
-      var dt = Math.min(50, now - last); last = now;
+      raf = requestAnimationFrame(frame);
+      if (now - lastDraw < 33) return; /* ~30 fps вместо 60 */
+      var dt = Math.min(66, now - lastDraw); lastDraw = now; last = now;
       ctx.clearRect(0, 0, W, H);
       var i, f;
       ctx.fillStyle = "#eaf7ff";
@@ -12032,9 +12080,8 @@ input:focus,select:focus,textarea:focus{
         var a = (Math.sin(st.phase) + 1) / 2;
         if (a > 0.25) drawStar(st.x, st.y, st.size * (0.5 + a * 0.7), a * 0.75);
       }
-      raf = requestAnimationFrame(frame);
     }
-    function start() { if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function start() { if (!running) { running = true; lastDraw = 0; raf = requestAnimationFrame(frame); } }
     function stop() { running = false; if (raf) cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); }
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) stop(); else start();
