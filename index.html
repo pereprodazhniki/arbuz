@@ -11830,5 +11830,225 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
 #nyCount{position:static!important;top:auto!important;right:auto!important;z-index:auto!important;white-space:nowrap;margin-left:2px;min-width:208px;text-align:center;padding:8px 12px!important;border:1px solid rgba(182,240,106,.7)!important;border-radius:999px!important;background:linear-gradient(100deg,rgba(10,42,22,.96),rgba(122,22,44,.88) 52%,rgba(10,42,22,.96))!important;color:#ffe9a8!important;font:800 12px Manrope,sans-serif!important;letter-spacing:.2px;text-shadow:0 0 10px rgba(255,215,106,.55);box-shadow:0 0 20px rgba(182,240,106,.25),inset 0 1px 0 rgba(255,255,255,.14)!important;backdrop-filter:blur(8px)}
 @media(max-width:700px){#nyCount{min-width:0;font-size:11px;padding:7px 11px!important}}
 @media(max-width:700px){#cozyDrifts{height:68px}#cozyGarland{height:32px}#cozyTrail{display:none}}
-</style></body>
+</style><style id="vibe-ny-2027">
+/* ===== Новогодний вайб 2027: хвоя + золото + клюква + лёд ===== */
+:root{
+  --bg:#03110b;
+  --bg-2:#07241a;
+  --surface:rgba(10,38,24,.74);
+  --surface-2:rgba(14,48,30,.85);
+  --surface-solid:#0c2a19;
+  --line:rgba(255,215,106,.16);
+  --line-strong:rgba(255,215,106,.34);
+  --green:#36d96c;
+  --lime:#c9f16b;
+  --gold:#ffd76a;
+  --gold-2:#ffab5e;
+  --red:#ff5a66;
+  --pink:#ffa0b4;
+  --ice:#dcf5ff;
+  --glow:0 0 0 1px rgba(255,215,106,.10),0 24px 70px rgba(47,211,95,.10);
+}
+
+body{
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgba(255,171,92,.16), transparent 60%),
+    radial-gradient(800px 420px at 88% 2%, rgba(255,90,102,.10), transparent 62%),
+    radial-gradient(1000px 520px at 50% 108%, rgba(54,217,108,.12), transparent 64%),
+    radial-gradient(rgba(255,255,255,.45) 1px, transparent 1.6px),
+    radial-gradient(rgba(220,245,255,.30) 1px, transparent 1.6px),
+    linear-gradient(180deg,#07271a 0%,#04170f 45%,#020b06 100%);
+  background-size:auto,auto,auto,90px 90px,140px 140px,auto;
+  background-position:0 0,0 0,0 0,12px 24px,60px 80px,0 0;
+  animation:vibeDrift 70s linear infinite;
+}
+@keyframes vibeDrift{
+  to{background-position:0 0,0 0,0 0,12px 204px,60px 440px,0 0;}
+}
+
+.hero{
+  background:
+    radial-gradient(640px 420px at 76% 42%, rgba(255,215,106,.15), transparent 62%),
+    radial-gradient(540px 380px at 70% 58%, rgba(54,217,108,.17), transparent 66%);
+  border-radius:36px;
+}
+
+.hero__title{
+  background:linear-gradient(180deg,#ffffff 8%,#eaffd8 42%,#b6f06a 72%,#ffd76a 112%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 12px 34px rgba(255,171,92,.16)) drop-shadow(0 10px 30px rgba(0,0,0,.25));
+}
+
+.section__title{
+  background:linear-gradient(92deg,#ffffff 15%,#ffe9b0 68%,#ffb35c 115%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:none;
+  filter:drop-shadow(0 6px 22px rgba(255,171,92,.18));
+}
+
+.logo__text{
+  background:linear-gradient(92deg,#fff2cf 0%,#ffd76a 45%,#c9f16b 105%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.header{
+  border-bottom:1px solid rgba(255,215,106,.14);
+  box-shadow:0 1px 0 rgba(255,215,106,.06),0 12px 30px rgba(0,0,0,.18);
+}
+.marquee{
+  border-bottom:1px solid rgba(255,215,106,.12);
+}
+
+.btn:hover{
+  box-shadow:0 12px 30px rgba(255,183,92,.26),0 8px 20px rgba(54,217,108,.20);
+  filter:brightness(1.06);
+}
+.card:hover{
+  border-color:rgba(255,215,106,.38);
+  box-shadow:0 18px 44px rgba(0,0,0,.28),0 0 0 1px rgba(255,215,106,.12),0 14px 34px rgba(255,171,92,.14);
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(255,183,92,.55);
+  box-shadow:0 0 0 3px rgba(255,183,92,.14);
+}
+:focus-visible{outline-color:rgba(255,215,106,.75);}
+::selection{background:rgba(255,183,92,.45);color:#fff;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(255,183,92,.4),rgba(54,217,108,.3));}
+
+#nyCount{
+  background:linear-gradient(120deg,rgba(122,84,16,.88),rgba(7,22,13,.93));
+  border-color:rgba(255,215,106,.6);
+  color:#ffe29a;
+  box-shadow:0 0 18px rgba(255,183,92,.25),0 8px 22px rgba(0,0,0,.35);
+}
+#nyGarland>*{
+  filter:drop-shadow(0 0 6px rgba(255,215,106,.85)) drop-shadow(0 0 16px rgba(255,171,92,.35));
+}
+#nySnow i{
+  text-shadow:0 0 8px rgba(220,245,255,.9),0 0 18px rgba(160,220,255,.45);
+}
+
+#vibeTwinkles{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+}
+
+@media (prefers-reduced-motion: reduce){
+  body{animation:none;}
+  #vibeTwinkles{display:none;}
+}
+
+</style>
+<script>
+/* Новогодний вайб: мерцающие звёздочки и мягкий снег (лёгкий canvas) */
+(function () {
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "theme-color");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", "#04170f");
+
+    var c = document.createElement("canvas");
+    c.id = "vibeTwinkles";
+    c.setAttribute("aria-hidden", "true");
+    document.body.appendChild(c);
+    var ctx = c.getContext("2d");
+    if (!ctx) return;
+
+    var W = 0, H = 0, flakes = [], stars = [], dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = Math.floor(W * dpr); c.height = Math.floor(H * dpr);
+      c.style.width = W + "px"; c.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var base = Math.min(110, Math.max(35, Math.floor((W * H) / 22000)));
+      flakes = [];
+      for (var i = 0; i < base; i++) {
+        flakes.push({
+          x: Math.random() * W, y: Math.random() * H,
+          r: 0.7 + Math.random() * 1.8,
+          s: 0.25 + Math.random() * 0.8,
+          drift: Math.random() * Math.PI * 2,
+          o: 0.25 + Math.random() * 0.55
+        });
+      }
+      stars = [];
+      for (var j = 0; j < 22; j++) {
+        stars.push({
+          x: Math.random() * W, y: Math.random() * H * 0.7,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.6 + Math.random() * 1.4,
+          size: 5 + Math.random() * 8
+        });
+      }
+    }
+    function drawStar(x, y, r, a) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = "#ffe9a8";
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r);
+      ctx.quadraticCurveTo(0, 0, -r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r);
+      ctx.fill();
+      ctx.restore();
+    }
+    var running = true, raf = 0, last = performance.now();
+    function frame(now) {
+      if (!running) return;
+      var dt = Math.min(50, now - last); last = now;
+      ctx.clearRect(0, 0, W, H);
+      var i, f;
+      ctx.fillStyle = "#eaf7ff";
+      for (i = 0; i < flakes.length; i++) {
+        f = flakes[i];
+        f.y += f.s * dt * 0.06;
+        f.drift += 0.01;
+        f.x += Math.sin(f.drift) * 0.3;
+        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+        if (f.x > W + 4) f.x = -4;
+        if (f.x < -4) f.x = W + 4;
+        ctx.globalAlpha = f.o;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      for (i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        st.phase += st.speed * dt * 0.0016;
+        var a = (Math.sin(st.phase) + 1) / 2;
+        if (a > 0.25) drawStar(st.x, st.y, st.size * (0.5 + a * 0.7), a * 0.75);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() { if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function stop() { running = false; if (raf) cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+    var rto = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(rto);
+      rto = setTimeout(function () { resize(); if (!running) start(); }, 160);
+    });
+    resize();
+    raf = requestAnimationFrame(frame);
+  } catch (e) { /* декор не критичен */ }
+})();
+
+</script>
+</body>
 </html>
