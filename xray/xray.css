@@ -163,3 +163,29 @@ html.xrl-noscroll, html.xrl-noscroll body{overflow:hidden !important;}
 
 /* Мобильная прокрутка: вертикальный свайп листает страницу, горизонтальный — крутит арбуз (OrbitControls ставит touch-action:none инлайном) */
 #xray-lab .xrl-canvas{touch-action:pan-y !important;}
+
+/* PERF + mobile comfort */
+#xray-lab .xrl-card{border-color:rgba(99,214,138,.28);background:rgba(11,32,19,.95);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#xray-lab .xrl-controls{background:rgba(9,28,17,.97)}
+@media (max-width:720px){
+  #xray-lab{display:flex;flex-direction:column}
+  #xray-lab .xrl-main{display:contents}
+  #xray-lab .xrl-head{order:0;margin-bottom:10px}
+  #xray-lab .xrl-tabs{order:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+  #xray-lab .xrl-tabs::-webkit-scrollbar{display:none}
+  #xray-lab .xrl-tab{flex:0 0 auto;min-height:44px;padding:10px 14px}
+  #xray-lab .xrl-stage{order:1;width:100%}
+  #xray-lab .xrl-controls{order:2;margin-top:10px;gap:9px}
+  #xray-lab .xrl-panel{order:3;margin-top:10px}
+  #xray-lab .xrl-btn{min-height:44px;padding:10px 13px;font-size:14px}
+  #xray-lab .xrl-seg button{min-height:42px;padding:9px 12px}
+  #xray-lab .xrl-ico{width:44px;height:44px;font-size:17px}
+  #xray-lab .xrl-chip{min-height:44px;padding:8px 12px 8px 8px}
+  #xray-lab .xrl-sl{gap:4px;padding:2px 0}
+  #xray-lab .xrl-hint{display:none}
+  #xray-lab input[type=range]{height:26px;margin:0;background:transparent}
+  #xray-lab input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#1d79c9,var(--xr-lime))}
+  #xray-lab input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-9px;border-width:3px}
+  #xray-lab input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#1d79c9,var(--xr-lime))}
+  #xray-lab input[type=range]::-moz-range-thumb{width:24px;height:24px}
+}
