@@ -2476,6 +2476,7 @@ body.light .upg-feed__who { color: #0d2b19; }
 .section, #cbattle, #upgTop, #upgFeed, #boardPanel { scroll-margin-top: 100px; }
 @media (max-width: 900px) { body { background-attachment: scroll; } }
 #arbAdminList{max-height:50vh;overflow:auto}#arbAdminModal .adrow{background:rgba(16,42,26,.9);border:1px solid rgba(47,211,95,.3);border-radius:16px;padding:10px 12px;margin-bottom:8px;font-size:13px;color:#effff4}#arbAdminModal .adrow b{color:#b6f06a}</style>
+<link rel="stylesheet" href="xray/xray.css">
 </head>
 <body>
 <div id="vibeLoader" role="status" aria-label="Загружаем арбузы">
@@ -2513,6 +2514,7 @@ body.light .upg-feed__who { color: #0d2b19; }
     <a href="#reviews">Отзывы</a>
     <a href="#game">Игра</a>
     <a href="#upgrader">Апгрейдер</a>
+    <a href="#xray">Рентген</a>
   </nav>
   <div class="music" id="musicBox">
     <button class="music__btn" id="musicBtn" type="button" title="Музыка" aria-expanded="false" aria-controls="musicPanel">🎵</button>
@@ -3161,18 +3163,16 @@ body.light .upg-feed__who { color: #0d2b19; }
 <section class="section m3d" id="melon3d">
   <div class="m3d__wrap">
     <div class="m3d__head">
-      <span class="m3d__badge">🍉 3D · РЕНТГЕН · ПРЕМИУМ</span>
+      <span class="m3d__badge">🍉 3D · ПРЕМИУМ</span>
       <h2 class="section__title m3d__title">Осмотри арбуз в 3D</h2>
-      <p class="m3d__sub">Крути арбуз мышкой или пальцем, включай рентген и считай косточки. У каждого сорта — своя модель, свой вес и своя честность про косточки.</p>
+      <p class="m3d__sub">Крути арбуз мышкой или пальцем во все стороны. У каждого сорта — своя модель, свой вес и своя честность про косточки.</p>
     </div>
     <div class="m3d__stage">
       <canvas id="melon3dCanvas" role="img" aria-label="3D-модель арбуза: перетаскивай, чтобы крутить"></canvas>
       <div class="m3d__hint">⟲ Тяни, чтобы крутить</div>
-      <div class="m3d__seeds-badge" id="melon3dSeedsBadge" hidden></div>
     </div>
     <div class="m3d__controls">
       <div class="m3d__models" id="melon3dModels" aria-label="Модели арбузов"></div>
-      <button type="button" class="m3d__xray" id="melon3dXray" aria-pressed="false">☢ Рентген: выкл</button>
     </div>
     <div class="m3d__stats">
       <div>
@@ -3191,6 +3191,8 @@ body.light .upg-feed__who { color: #0d2b19; }
     </div>
   </div>
 </section>
+
+<section class="section" id="xray" aria-label="Арбузный рентген"></section>
 
 </main>
 
@@ -12477,12 +12479,6 @@ input:focus,select:focus,textarea:focus{
   background:rgba(7,22,13,.82);border:1px solid rgba(255,215,106,.28);color:#ffe9b0;
   backdrop-filter:blur(8px);
 }
-.m3d__seeds-badge{
-  position:absolute;right:14px;top:14px;pointer-events:none;
-  padding:8px 15px;border-radius:999px;font-size:14px;font-weight:900;
-  background:linear-gradient(120deg,#ffd76a,#ffab5e);color:#241503;
-  box-shadow:0 10px 26px rgba(255,183,92,.35);
-}
 .m3d__controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;position:relative;}
 .m3d__models{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 480px;}
 .m3d__chip{
@@ -12495,17 +12491,6 @@ input:focus,select:focus,textarea:focus{
 .m3d__chip.is-active{
   background:linear-gradient(120deg,#ffd76a,#ffab5e);color:#241503;border-color:transparent;
   box-shadow:0 10px 26px rgba(255,183,92,.32);
-}
-.m3d__xray{
-  border:1px solid rgba(160,230,255,.45);border-radius:999px;
-  background:rgba(160,230,255,.08);color:#dcf5ff;
-  padding:11px 18px;font-weight:900;font-size:15px;cursor:pointer;
-  transition:all .2s ease;
-}
-.m3d__xray:hover{border-color:rgba(160,230,255,.8);}
-.m3d__xray.is-on{
-  background:linear-gradient(120deg,#ff5a66,#ff8fa3);color:#2b0509;border-color:transparent;
-  box-shadow:0 10px 28px rgba(255,90,102,.40),0 0 22px rgba(160,230,255,.35);
 }
 .m3d__stats{
   position:relative;margin-top:22px;display:grid;gap:20px;
@@ -12557,10 +12542,8 @@ input:focus,select:focus,textarea:focus{
   try {
     var canvas = document.getElementById("melon3dCanvas");
     var modelsBox = document.getElementById("melon3dModels");
-    var xrayBtn = document.getElementById("melon3dXray");
-    var seedsBadge = document.getElementById("melon3dSeedsBadge");
     var section = document.getElementById("melon3d");
-    if (!canvas || !modelsBox || !xrayBtn || !section) return;
+    if (!canvas || !modelsBox || !section) return;
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -12601,7 +12584,7 @@ input:focus,select:focus,textarea:focus{
 
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var cur = 0, angle = 0.7, vel = 0, dragging = false, lastX = 0, tilt = 0, lastY = 0;
-    var xrayT = 0, xrayTarget = 0, pop = 1, visible = false;
+    var pop = 1, visible = false;
     var CW = 0, CH = 0;
 
     function fit() {
@@ -12639,7 +12622,7 @@ input:focus,select:focus,textarea:focus{
       // подложка-свечение за арбузом
       var glowA = m.extra === "gold" ? 0.26 : 0.16;
       var glow = ctx.createRadialGradient(cx, cy, rx * 0.2, cx, cy, rx * 2.1);
-      glow.addColorStop(0, "rgba(255,183,92," + (glowA * (1 - xrayT * 0.4)) + ")");
+      glow.addColorStop(0, "rgba(255,183,92," + glowA + ")");
       glow.addColorStop(0.55, "rgba(54,217,108," + (glowA * 0.55) + ")");
       glow.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = glow;
@@ -12703,7 +12686,7 @@ input:focus,select:focus,textarea:focus{
       ctx.fillRect(cx - rx, cy, rx * 2, ry);
 
       // особые приметы сортов (лицевой стороной)
-      var fv = Math.max(0, Math.min(1, Math.cos(angle) * 1.5)) * (1 - xrayT * 0.75);
+      var fv = Math.max(0, Math.min(1, Math.cos(angle) * 1.5));
       var fx = cx + Math.sin(angle) * rx * 0.42;
       if (m.extra === "sour" && fv > 0.05) {
         ctx.save();
@@ -12767,7 +12750,7 @@ input:focus,select:focus,textarea:focus{
         ctx.restore();
       } else if (m.extra === "honey") {
         ctx.save();
-        ctx.globalAlpha = 0.85 * (1 - xrayT * 0.6);
+        ctx.globalAlpha = 0.85;
         ctx.fillStyle = "#ffb35c";
         ctx.beginPath();
         ctx.moveTo(cx + rx * 0.34, cy + ry * 0.86);
@@ -12780,11 +12763,11 @@ input:focus,select:focus,textarea:focus{
           var ga = (Math.sin(now * 0.003 + gi * 1.7) + 1) / 2;
           var gx = cx + [-0.5, -0.15, 0.3, 0.55, 0.05][gi] * rx;
           var gy = cy + [-0.35, -0.62, -0.25, 0.15, 0.45][gi] * ry;
-          star4(gx, gy, rx * (0.05 + ga * 0.045), ga * 0.9 * (1 - xrayT * 0.5), "#ffe9a8");
+          star4(gx, gy, rx * (0.05 + ga * 0.045), ga * 0.9, "#ffe9a8");
         }
       } else if (m.extra === "seedless") {
         var sa = (Math.sin(now * 0.0026) + 1) / 2;
-        star4(cx + rx * 0.42, cy - ry * 0.52, rx * (0.06 + sa * 0.05), (0.3 + sa * 0.7) * (1 - xrayT * 0.5), "#ffffff");
+        star4(cx + rx * 0.42, cy - ry * 0.52, rx * (0.06 + sa * 0.05), (0.3 + sa * 0.7), "#ffffff");
       }
       ctx.restore(); // unclip body
 
@@ -12799,71 +12782,6 @@ input:focus,select:focus,textarea:focus{
       ctx.stroke();
       ctx.restore();
 
-      // ===== РЕНТГЕН =====
-      if (xrayT > 0.01) {
-        var frx = rx * 0.8, fry = ry * 0.8;
-        ctx.save();
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-        ctx.clip();
-        // мякоть
-        var fg = ctx.createRadialGradient(cx, cy, 4, cx, cy, frx);
-        fg.addColorStop(0, hexA(m.flesh, xrayT));
-        fg.addColorStop(1, hexA(m.flesh2, xrayT));
-        ctx.fillStyle = fg;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, frx, fry, 0, 0, Math.PI * 2);
-        ctx.fill();
-        // дольки
-        ctx.strokeStyle = "rgba(255,255,255," + (0.35 * xrayT) + ")";
-        ctx.lineWidth = 1.5;
-        for (var sg = 0; sg < 6; sg++) {
-          var sa2 = (sg * Math.PI) / 3 + angle * 0.15;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(cx + Math.cos(sa2) * frx, cy + Math.sin(sa2) * fry);
-          ctx.stroke();
-        }
-        // косточки
-        var pts = seedCache[cur];
-        for (var si = 0; si < pts.length; si++) {
-          var p = pts[si];
-          ctx.save();
-          ctx.translate(cx + p.x * frx, cy + p.y * fry);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = hexA(m.seedColor, xrayT);
-          ctx.beginPath();
-          ctx.ellipse(0, 0, 3.1 * p.s, 4.8 * p.s, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "rgba(255,255,255," + (0.5 * xrayT) + ")";
-          ctx.beginPath();
-          ctx.ellipse(-1 * p.s, -1.6 * p.s, 1 * p.s, 1.8 * p.s, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        // скан-полоса
-        var yScan = cy - ry + ((now * 0.045) % (2 * ry + 80));
-        var scan = ctx.createLinearGradient(0, yScan - 26, 0, yScan + 26);
-        scan.addColorStop(0, "rgba(160,230,255,0)");
-        scan.addColorStop(0.5, "rgba(160,230,255," + (0.30 * xrayT) + ")");
-        scan.addColorStop(1, "rgba(160,230,255,0)");
-        ctx.fillStyle = scan;
-        ctx.fillRect(cx - rx, yScan - 26, rx * 2, 52);
-        ctx.restore();
-
-        // стеклянная корка + светящийся ободок
-        ctx.save();
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(170,230,255," + (0.09 * xrayT) + ")";
-        ctx.fill();
-        ctx.strokeStyle = "rgba(190,240,255," + (0.85 * xrayT) + ")";
-        ctx.lineWidth = 2.5;
-        ctx.shadowColor = "rgba(160,230,255,0.9)";
-        ctx.shadowBlur = 18 * xrayT;
-        ctx.stroke();
-        ctx.restore();
-      }
     }
 
     var lastNow = 0;
@@ -12877,8 +12795,6 @@ input:focus,select:focus,textarea:focus{
         angle += vel * dt * 0.06;
         vel *= 0.94;
       }
-      xrayT += (xrayTarget - xrayT) * 0.085;
-      if (Math.abs(xrayTarget - xrayT) < 0.002) xrayT = xrayTarget;
       pop += (1 - pop) * 0.10;
       draw(now);
     }
@@ -12921,9 +12837,6 @@ input:focus,select:focus,textarea:focus{
       var badge = $("m3dBadge");
       badge.textContent = m.halal ? "ХАЛЯЛЬ" : "НЕ ХАЛЯЛЬ";
       badge.classList.toggle("is-bad", !m.halal);
-      if (seedsBadge) {
-        seedsBadge.textContent = m.seeds === 0 ? "Косточек: 0 · внутри хрю 🐷" : "Косточек внутри: ~" + m.seeds;
-      }
       var chips = modelsBox.children;
       for (var ci = 0; ci < chips.length; ci++) {
         chips[ci].classList.toggle("is-active", ci === i);
@@ -12937,14 +12850,6 @@ input:focus,select:focus,textarea:focus{
       b.textContent = m.icon + " " + m.name;
       b.addEventListener("click", function () { setModel(i); });
       modelsBox.appendChild(b);
-    });
-
-    xrayBtn.addEventListener("click", function () {
-      xrayTarget = xrayTarget > 0.5 ? 0 : 1;
-      xrayBtn.classList.toggle("is-on", xrayTarget === 1);
-      xrayBtn.setAttribute("aria-pressed", xrayTarget === 1 ? "true" : "false");
-      xrayBtn.textContent = xrayTarget === 1 ? "☢ Рентген: вкл" : "☢ Рентген: выкл";
-      if (seedsBadge) seedsBadge.hidden = xrayTarget !== 1;
     });
 
     var rto = 0;
@@ -12974,5 +12879,6 @@ input:focus,select:focus,textarea:focus{
 <style id="vibe-fix-scroll">
 #melon3dCanvas{touch-action:pan-y;}
 </style>
+<script type="module" src="xray/xray.js"></script>
 </body>
 </html>
