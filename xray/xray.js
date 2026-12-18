@@ -303,8 +303,9 @@ function createApp(THREE, OrbitControls, ui, opts) {
   const V3 = THREE.Vector3;
   const sfx = new Sfx();
   const canvas = ui.canvas;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-  const PR = Math.min(window.devicePixelRatio || 1, 2);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
+  const coarsePointer = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const PR = Math.min(window.devicePixelRatio || 1, coarsePointer ? 1.4 : 1.8);
   renderer.setPixelRatio(PR);
   renderer.localClippingEnabled = true;
   renderer.setClearColor(0x000000, 0);
@@ -1064,18 +1065,22 @@ function createApp(THREE, OrbitControls, ui, opts) {
     post.uniforms.uRes.value.set(w * PR, h * PR); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   const ro = 'ResizeObserver' in window ? new ResizeObserver(onResize) : null; if (ro) ro.observe(ui.stage); else window.addEventListener('resize', onResize);
-  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es.some((e) => e.isIntersecting); }).observe(ui.stage);
 
   /* ---------- loop */
-  let last = performance.now(), raf = 0, lastBeat = 0, prevPh = 0;
+  let last = performance.now(), raf = 0, lastBeat = 0, prevPh = 0, runningLoop = false;
+  function wakeLoop() { if (runningLoop || !visible || document.hidden) return; runningLoop = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+  function sleepLoop() { runningLoop = false; cancelAnimationFrame(raf); }
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es.some((e) => e.isIntersecting); if (visible) wakeLoop(); else sleepLoop(); }, { rootMargin: '80px 0px' }).observe(ui.stage);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sleepLoop(); else wakeLoop(); });
   const d2 = (n) => String(n).padStart(2, '0');
   function render(now) {
     renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera);
     renderer.setRenderTarget(null); renderer.render(postScene, postCam);
   }
   function frame(now) {
+    if (!runningLoop) return;
+    if (!visible || document.hidden) { sleepLoop(); return; }
     raf = requestAnimationFrame(frame);
-    if (!visible || document.hidden) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
     if (camTween) { camTween.t = Math.min(1, camTween.t + dt / 0.7); const k = ease(camTween.t); camera.position.lerpVectors(camTween.from, camTween.to, k); if (camTween.t >= 1) camTween = null; }
     controls.update();
@@ -1099,14 +1104,14 @@ function createApp(THREE, OrbitControls, ui, opts) {
   onResize();
   setType(opts.type && TYPES[opts.type] ? opts.type : 'pig', { silent: true });
   if (opts.xray) setXray(true);
-  raf = requestAnimationFrame(frame);
+  wakeLoop();
 
   const api = {
     setType, setXray, setPalette, startScan, toggleSplit, toggleExplode, togglePulse, toggleRotate, resetCamera, goView,
     snapshot: () => snapshotCanvas().toDataURL('image/png'),
     setSlice: (v, axis) => { if (axis) { st.axis = axis; ui.axisSeg.querySelectorAll('button').forEach((b) => b.classList.toggle('is-on', b.dataset.axis === axis)); } ui.slice.value = v; onSliders(); },
     state: st, get info() { return { type: st.type, seeds: info.seedCount, bones: info.boneCount, ghosts: info.ghostCount, hidden: info.hidden && info.hidden.name, egg: info.egg }; },
-    destroy() { cancelAnimationFrame(raf); window.removeEventListener('keydown', onKey); if (ro) ro.disconnect(); disposeHalf(A); disposeHalf(B); controls.dispose(); renderer.dispose(); rt.dispose(); sfx.humStop(); ui.host.innerHTML = ''; ui.host.__xray = null; }
+    destroy() { sleepLoop(); window.removeEventListener('keydown', onKey); if (ro) ro.disconnect(); disposeHalf(A); disposeHalf(B); controls.dispose(); renderer.dispose(); rt.dispose(); sfx.humStop(); ui.host.innerHTML = ''; ui.host.__xray = null; }
   };
   return api;
 }
